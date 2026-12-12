@@ -78,6 +78,11 @@ final class Plugin {
 	public function action_links( $links ) {
 		$url = admin_url( 'options-general.php?page=' . Settings::PAGE );
 		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'filewise' ) . '</a>' );
+
+		if ( ! class_exists( '\\FilewisePro\\Plugin' ) ) {
+			$links[] = '<a href="' . esc_url( self::pro_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get Pro', 'filewise' ) . '</a>';
+		}
+
 		return $links;
 	}
 
@@ -125,5 +130,14 @@ final class Plugin {
 		 * @param string $url Icon URL.
 		 */
 		return (string) apply_filters( 'filewise_brand_icon', FILEWISE_URL . 'assets/images/icon-mark.png' );
+	}
+
+	/**
+	 * Where to learn about and buy Filewise Pro.
+	 *
+	 * @return string
+	 */
+	public static function pro_url() {
+		return 'https://plugins.takowebdesign.fi/';
 	}
 }

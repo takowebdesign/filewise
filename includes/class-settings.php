@@ -184,7 +184,12 @@ class Settings {
 		echo '</fieldset>';
 
 		if ( 1 === count( self::available_post_types() ) ) {
-			echo '<p class="description">' . esc_html__( 'Folders for posts, pages and custom post types are available in Filewise Pro.', 'filewise' ) . '</p>';
+			printf(
+				'<p class="description">%s <a href="%s" target="_blank" rel="noopener">%s</a></p>',
+				esc_html__( 'Folders for posts, pages and custom post types are available in Filewise Pro.', 'filewise' ),
+				esc_url( Plugin::pro_url() ),
+				esc_html__( 'Learn about Filewise Pro', 'filewise' )
+			);
 		}
 	}
 
