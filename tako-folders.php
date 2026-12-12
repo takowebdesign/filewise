@@ -3,7 +3,7 @@
  * Plugin Name:       Tako Folders
  * Plugin URI:        https://github.com/takowebdesign/tako-folders
  * Description:       Organize the Media Library, posts, pages and custom post types into folders with a drag-and-drop folder sidebar.
- * Version:           0.1.1
+ * Version:           0.1.2
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Tako Web Design
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TAKO_FOLDERS_VERSION', '0.1.1' );
+define( 'TAKO_FOLDERS_VERSION', '0.1.2' );
 define( 'TAKO_FOLDERS_FILE', __FILE__ );
 define( 'TAKO_FOLDERS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TAKO_FOLDERS_URL', plugin_dir_url( __FILE__ ) );

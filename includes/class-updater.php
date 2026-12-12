@@ -42,6 +42,9 @@ class Updater {
 		add_action( 'upgrader_process_complete', array( $this, 'flush' ), 10, 0 );
 		add_filter( 'upgrader_source_selection', array( $this, 'fix_folder_name' ), 10, 4 );
 		add_filter( 'auto_update_plugin', array( $this, 'auto_update' ), 10, 2 );
+		add_filter( 'plugin_row_meta', array( $this, 'row_link' ), 10, 2 );
+		add_action( 'admin_post_tako_folders_check_updates', array( $this, 'check_now' ) );
+		add_action( 'admin_notices', array( $this, 'check_notice' ) );
 	}
 
 	/**
@@ -209,6 +212,88 @@ class Updater {
 			return (bool) $settings['auto_update'];
 		}
 		return $update;
+	}
+
+	/**
+	 * Add a "Check for updates" link to the plugin row.
+	 *
+	 * @param string[] $links       Row meta links.
+	 * @param string   $plugin_file Plugin basename.
+	 * @return string[]
+	 */
+	public function row_link( $links, $plugin_file ) {
+		if ( plugin_basename( TAKO_FOLDERS_FILE ) === $plugin_file && current_user_can( 'update_plugins' ) ) {
+			$url     = wp_nonce_url( admin_url( 'admin-post.php?action=tako_folders_check_updates' ), 'tako_folders_check_updates' );
+			$links[] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Check for updates', 'tako-folders' ) . '</a>';
+		}
+		return $links;
+	}
+
+	/**
+	 * Check GitHub right away, then return to the Plugins screen.
+	 *
+	 * @return void
+	 */
+	public function check_now() {
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to update plugins.', 'tako-folders' ), 403 );
+		}
+		check_admin_referer( 'tako_folders_check_updates' );
+
+		$this->flush();
+		delete_site_transient( 'update_plugins' );
+		wp_update_plugins();
+
+		$release = $this->release();
+		$updates = get_site_transient( 'update_plugins' );
+		$file    = plugin_basename( TAKO_FOLDERS_FILE );
+
+		if ( ! $release ) {
+			$result = 'error';
+		} elseif ( isset( $updates->response[ $file ] ) ) {
+			$result = 'available';
+		} else {
+			$result = 'latest';
+		}
+
+		wp_safe_redirect( add_query_arg( 'tako_folders_update_check', $result, admin_url( 'plugins.php' ) ) );
+		exit;
+	}
+
+	/**
+	 * Show the result of a manual update check.
+	 *
+	 * @return void
+	 */
+	public function check_notice() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only.
+		$result = isset( $_GET['tako_folders_update_check'] ) ? sanitize_key( wp_unslash( $_GET['tako_folders_update_check'] ) ) : '';
+		if ( ! $result || ! current_user_can( 'update_plugins' ) ) {
+			return;
+		}
+
+		$release = $this->release();
+		$type    = 'info';
+		if ( 'available' === $result && $release ) {
+			$type = 'warning';
+			/* translators: %s: version number. */
+			$message = sprintf( __( 'Tako Folders %s is available. Update it below.', 'tako-folders' ), $release['version'] );
+		} elseif ( 'latest' === $result ) {
+			$type = 'success';
+			/* translators: %s: version number. */
+			$message = sprintf( __( 'Tako Folders is up to date (version %s).', 'tako-folders' ), TAKO_FOLDERS_VERSION );
+		} else {
+			$type    = 'error';
+			$message = __( 'Could not reach GitHub to check for Tako Folders updates. Please try again later.', 'tako-folders' );
+		}
+
+		wp_admin_notice(
+			esc_html( $message ),
+			array(
+				'type'        => $type,
+				'dismissible' => true,
+			)
+		);
 	}
 
 	/**
