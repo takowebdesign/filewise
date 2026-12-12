@@ -47,8 +47,8 @@ Settings are under Settings → Filewise.
 
 == Screenshots ==
 
-1. The folder sidebar in the Media Library grid view.
-2. Drag files onto a folder to move them; nest folders by dragging.
+1. The folder sidebar in the Media Library grid view, with nested folders.
+2. List view inside a folder. Select files and drag them onto another folder.
 3. Folder filter in the media window of the block editor.
 4. Settings → Filewise.
 
