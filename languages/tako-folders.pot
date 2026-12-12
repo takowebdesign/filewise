@@ -1,0 +1,248 @@
+# Copyright (C) 2026 Tako Web Design
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-12T11:17:03+00:00\n"
+"Project-Id-Version: Tako Folders 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tako-folders\n"
+"X-Domain: tako-folders\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: tako-folders.php:3
+#: includes/class-settings.php:100
+#: includes/class-settings.php:101
+msgid "Tako Folders"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: tako-folders.php:4
+msgid "https://github.com/takowebdesign/tako-folders"
+msgstr ""
+
+#. Description of the plugin
+#: tako-folders.php:5
+msgid "Organize the Media Library, posts, pages and custom post types into folders with a drag-and-drop folder sidebar."
+msgstr ""
+
+#. Author of the plugin
+#: tako-folders.php:9
+msgid "Tako Web Design"
+msgstr ""
+
+#. Author URI of the plugin
+#: tako-folders.php:10
+msgid "https://github.com/takowebdesign"
+msgstr ""
+
+#: includes/class-admin.php:129
+msgid "All media"
+msgstr ""
+
+#: includes/class-admin.php:264
+msgid "Remove from folder"
+msgstr ""
+
+#: includes/class-admin.php:270
+msgid "Move to folder"
+msgstr ""
+
+#. translators: %d: number of moved items.
+#: includes/class-admin.php:321
+#, php-format
+msgid "%d item moved."
+msgid_plural "%d items moved."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-plugin.php:76
+msgid "Settings"
+msgstr ""
+
+#: includes/class-rest-controller.php:158
+msgid "Folders are not enabled for this content type."
+msgstr ""
+
+#: includes/class-rest-controller.php:161
+msgid "Sorry, you are not allowed to manage these folders."
+msgstr ""
+
+#: includes/class-rest-controller.php:188
+#: includes/class-rest-controller.php:228
+msgid "Please enter a folder name."
+msgstr ""
+
+#: includes/class-rest-controller.php:191
+#: includes/class-rest-controller.php:237
+msgid "The parent folder does not exist."
+msgstr ""
+
+#: includes/class-rest-controller.php:220
+#: includes/class-rest-controller.php:269
+#: includes/class-rest-controller.php:291
+msgid "Folder not found."
+msgstr ""
+
+#: includes/class-rest-controller.php:241
+msgid "A folder cannot be moved into itself."
+msgstr ""
+
+#: includes/class-rest-controller.php:274
+msgid "The folder could not be deleted."
+msgstr ""
+
+#: includes/class-settings.php:72
+msgid "Media Library"
+msgstr ""
+
+#: includes/class-settings.php:128
+msgid "Use folders for"
+msgstr ""
+
+#: includes/class-settings.php:136
+msgid "Uninstall"
+msgstr ""
+
+#: includes/class-settings.php:191
+msgid "Delete all folders and settings when the plugin is deleted"
+msgstr ""
+
+#: includes/class-settings.php:192
+msgid "Your files, posts and pages are never deleted. Only the folder structure is removed."
+msgstr ""
+
+#: includes/class-taxonomy.php:86
+#: assets/js/folders.js:766
+#: assets/js/folders.js:779
+#: assets/js/folders.js:781
+#: assets/js/folders.js:829
+msgid "Folders"
+msgstr ""
+
+#: includes/class-taxonomy.php:87
+msgid "Folder"
+msgstr ""
+
+#: assets/js/folders.js:89
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: assets/js/folders.js:117
+#: assets/js/folders.js:500
+#: assets/js/media.js:106
+msgid "No folder"
+msgstr ""
+
+#. translators: %s: folder name.
+#: assets/js/folders.js:217
+#, js-format
+msgid "Folder “%s” created."
+msgstr ""
+
+#. translators: %s: folder name.
+#: assets/js/folders.js:230
+#, js-format
+msgid ""
+"Delete the folder “%s”?\n"
+"\n"
+"Nothing inside it is deleted: its items move to “No folder” and its subfolders move up one level."
+msgstr ""
+
+#. translators: %s: folder name.
+#: assets/js/folders.js:241
+#, js-format
+msgid "Folder “%s” deleted."
+msgstr ""
+
+#. translators: 1: number of items, 2: folder name.
+#: assets/js/folders.js:264
+#, js-format
+msgid "%1$d item moved to “%2$s”."
+msgid_plural "%1$d items moved to “%2$s”."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/folders.js:303
+msgid "Folder name"
+msgstr ""
+
+#. translators: %s: folder name.
+#: assets/js/folders.js:361
+#, js-format
+msgid "Expand %s"
+msgstr ""
+
+#. translators: %s: folder name.
+#: assets/js/folders.js:363
+#, js-format
+msgid "Collapse %s"
+msgstr ""
+
+#. translators: %s: folder name.
+#: assets/js/folders.js:410
+#, js-format
+msgid "New subfolder in %s"
+msgstr ""
+
+#. translators: %s: folder name.
+#: assets/js/folders.js:417
+#, js-format
+msgid "Rename %s"
+msgstr ""
+
+#. translators: %s: folder name.
+#: assets/js/folders.js:421
+#, js-format
+msgid "Delete %s"
+msgstr ""
+
+#: assets/js/folders.js:518
+msgid "No folders found."
+msgstr ""
+
+#: assets/js/folders.js:518
+msgid "No folders yet. Create one to get started."
+msgstr ""
+
+#. translators: %d: number of items.
+#: assets/js/folders.js:561
+#, js-format
+msgid "Move %d item"
+msgid_plural "Move %d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/folders.js:771
+msgid "Search folders…"
+msgstr ""
+
+#: assets/js/folders.js:772
+msgid "Search folders"
+msgstr ""
+
+#: assets/js/folders.js:794
+msgid "New folder"
+msgstr ""
+
+#: assets/js/folders.js:801
+#: assets/js/folders.js:802
+msgid "Hide folders"
+msgstr ""
+
+#: assets/js/folders.js:815
+msgid "Drag items onto a folder to move them. Drag folders to nest them."
+msgstr ""
+
+#: assets/js/media.js:102
+msgid "All folders"
+msgstr ""
+
+#: assets/js/media.js:150
+msgid "Filter by folder"
+msgstr ""

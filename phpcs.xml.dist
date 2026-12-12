@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<ruleset name="Tako Folders">
+	<description>WordPress Coding Standards for Tako Folders.</description>
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.4"/>
+	<rule ref="WordPress">
+		<!-- Class files use the class-*.php naming already; namespaced classes are fine. -->
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array"><element value="tako-folders"/></property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="tako_folders"/>
+				<element value="TakoFolders"/>
+				<element value="TAKO_FOLDERS"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
