@@ -2,7 +2,7 @@
 Contributors: takowebdesign
 Tags: media library, folders, media folders, organize, drag and drop
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.3.0
 License: GPLv2 or later
@@ -81,7 +81,7 @@ Updates come from GitHub releases and install automatically by default. Turn tha
 == Upgrade Notice ==
 
 = 0.3.0 =
-Adds an optional, skippable data-sharing opt-in. Tested with WordPress 7.1.
+Adds an optional, skippable data-sharing opt-in. Tested with WordPress 7.2.
 
 == Developer notes ==
 
@@ -114,7 +114,7 @@ REST API (namespace `filewise/v1`, requires authentication):
 * Optional, skippable opt-in to share usage data (via Freemius). Nothing is sent unless you allow it.
 * "Get Pro" link on the Plugins screen and a link to Filewise Pro on the settings page.
 * Uninstall clean-up now runs through the uninstall hook.
-* Tested with WordPress 7.1.
+* Tested with WordPress 7.2.
 
 = 0.2.1 =
 * New Filewise icon on the Updates screen and the settings page.
