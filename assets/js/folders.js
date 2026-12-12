@@ -1,10 +1,10 @@
 /**
- * Tako Folders: folder sidebar for the Media Library and post list screens.
+ * Filewise: folder sidebar for the Media Library and post list screens.
  */
 ( function ( wp ) {
 	'use strict';
 
-	var cfg = window.takoFolders;
+	var cfg = window.filewiseConfig;
 	if ( ! cfg || ! wp || ! wp.apiFetch ) {
 		return;
 	}
@@ -13,12 +13,12 @@
 	var _n = wp.i18n._n;
 	var sprintf = wp.i18n.sprintf;
 
-	var ENDPOINT = '/tako-folders/v1/folders/' + cfg.postType;
+	var ENDPOINT = '/filewise/v1/folders/' + cfg.postType;
 	var PARAM = cfg.param;
 	var IS_GRID = 'grid' === cfg.mode;
-	var DRAG_TYPE = 'application/x-tako-folders';
-	var STORE_COLLAPSED = 'takoFolders.collapsed.' + cfg.postType;
-	var STORE_HIDDEN = 'takoFolders.hidden';
+	var DRAG_TYPE = 'application/x-filewise';
+	var STORE_COLLAPSED = 'filewise.collapsed.' + cfg.postType;
+	var STORE_HIDDEN = 'filewise.hidden';
 
 	var data = cfg.data;
 	var current = parseInt( cfg.current, 10 ) || 0;
@@ -26,7 +26,7 @@
 	var searchTerm = '';
 	var editing = null; // { mode: 'create', parent: n } or { mode: 'rename', id: n }
 	var dragPayload = null;
-	var sharedStore = window.takoFoldersStore || null;
+	var sharedStore = window.filewiseStore || null;
 
 	var root, treeEl, specialEl, liveEl;
 
@@ -78,15 +78,15 @@
 
 	function announce( message, isError ) {
 		liveEl.textContent = message;
-		liveEl.className = 'tkf-notice' + ( isError ? ' is-error' : '' ) + ( message ? ' is-visible' : '' );
+		liveEl.className = 'fw-notice' + ( isError ? ' is-error' : '' ) + ( message ? ' is-visible' : '' );
 		window.clearTimeout( announce.timer );
 		announce.timer = window.setTimeout( function () {
-			liveEl.className = 'tkf-notice';
+			liveEl.className = 'fw-notice';
 		}, 4000 );
 	}
 
 	function errorMessage( error ) {
-		return ( error && error.message ) || __( 'Something went wrong. Please try again.', 'tako-folders' );
+		return ( error && error.message ) || __( 'Something went wrong. Please try again.', 'filewise' );
 	}
 
 	function setData( next ) {
@@ -114,7 +114,7 @@
 
 	function folderName( id ) {
 		if ( -1 === id || 0 === id ) {
-			return __( 'No folder', 'tako-folders' );
+			return __( 'No folder', 'filewise' );
 		}
 		var folder = findFolder( id );
 		return folder ? folder.name : '';
@@ -143,7 +143,7 @@
 	function folderUrl( id ) {
 		var url = new URL( window.location.href );
 		url.searchParams.delete( 'paged' );
-		url.searchParams.delete( 'tkf_moved' );
+		url.searchParams.delete( 'filewise_moved' );
 		if ( id ) {
 			url.searchParams.set( PARAM, id );
 		} else {
@@ -195,37 +195,6 @@
 		// List mode: the link navigates normally (server-side filtering).
 	}
 
-	/* ---------- ZIP download ---------- */
-
-	/**
-	 * Submit a hidden POST form so the browser downloads the ZIP.
-	 *
-	 * @param {Object} fields Extra fields (folder or ids).
-	 */
-	function downloadZip( fields ) {
-		var dl = cfg.download || {};
-		if ( ! dl.enabled ) {
-			return;
-		}
-		var form = el( 'form', { method: 'post', action: dl.url, className: 'tkf-hidden-form' } );
-		var add = function ( name, value ) {
-			form.appendChild( el( 'input', { type: 'hidden', name: name, value: String( value ) } ) );
-		};
-		add( 'action', dl.action );
-		add( '_wpnonce', dl.nonce );
-		Object.keys( fields ).forEach( function ( key ) {
-			[].concat( fields[ key ] ).forEach( function ( value ) {
-				add( Array.isArray( fields[ key ] ) ? key + '[]' : key, value );
-			} );
-		} );
-		document.body.appendChild( form );
-		form.submit();
-		form.remove();
-		announce( __( 'Preparing your download…', 'tako-folders' ) );
-	}
-
-	window.takoFoldersDownload = downloadZip;
-
 	/* ---------- API actions ---------- */
 
 	function request( options ) {
@@ -245,7 +214,7 @@
 			}
 			setData( res.tree );
 			/* translators: %s: folder name. */
-			announce( sprintf( __( 'Folder “%s” created.', 'tako-folders' ), name ) );
+			announce( sprintf( __( 'Folder “%s” created.', 'filewise' ), name ) );
 		} );
 	}
 
@@ -258,7 +227,7 @@
 	function deleteFolder( folder ) {
 		var message = sprintf(
 			/* translators: %s: folder name. */
-			__( 'Delete the folder “%s”?\n\nNothing inside it is deleted: its items move to “No folder” and its subfolders move up one level.', 'tako-folders' ),
+			__( 'Delete the folder “%s”?\n\nNothing inside it is deleted: its items move to “No folder” and its subfolders move up one level.', 'filewise' ),
 			folder.name
 		);
 		// eslint-disable-next-line no-alert
@@ -269,7 +238,7 @@
 			.then( function ( res ) {
 				setData( res.tree );
 				/* translators: %s: folder name. */
-				announce( sprintf( __( 'Folder “%s” deleted.', 'tako-folders' ), folder.name ) );
+				announce( sprintf( __( 'Folder “%s” deleted.', 'filewise' ), folder.name ) );
 				if ( current === folder.id ) {
 					if ( IS_GRID ) {
 						openFolder( 0 );
@@ -292,7 +261,7 @@
 				announce(
 					sprintf(
 						/* translators: 1: number of items, 2: folder name. */
-						_n( '%1$d item moved to “%2$s”.', '%1$d items moved to “%2$s”.', res.moved, 'tako-folders' ),
+						_n( '%1$d item moved to “%2$s”.', '%1$d items moved to “%2$s”.', res.moved, 'filewise' ),
 						res.moved,
 						folderName( folder )
 					)
@@ -316,7 +285,7 @@
 		ids.forEach( function ( id ) {
 			var row = document.getElementById( 'post-' + id );
 			if ( row ) {
-				row.classList.add( 'tkf-row-removed' );
+				row.classList.add( 'fw-row-removed' );
 				window.setTimeout( function () {
 					row.remove();
 				}, 300 );
@@ -329,9 +298,9 @@
 	function renderEditor( initial, onSave ) {
 		var input = el( 'input', {
 			type: 'text',
-			className: 'tkf-edit-input',
+			className: 'fw-edit-input',
 			value: initial,
-			'aria-label': __( 'Folder name', 'tako-folders' ),
+			'aria-label': __( 'Folder name', 'filewise' ),
 			maxlength: '200',
 		} );
 		var done = false;
@@ -376,7 +345,7 @@
 			input.focus();
 			input.select();
 		}, 0 );
-		return el( 'div', { className: 'tkf-row tkf-row-editing' }, [ icon( 'category' ), input ] );
+		return el( 'div', { className: 'fw-row fw-row-editing' }, [ icon( 'category' ), input ] );
 	}
 
 	function renderFolder( folder, depth, visible ) {
@@ -389,9 +358,9 @@
 		var isEditing = editing && 'rename' === editing.mode && editing.id === folder.id;
 		var row;
 		/* translators: %s: folder name. */
-		var expandLabel = __( 'Expand %s', 'tako-folders' );
+		var expandLabel = __( 'Expand %s', 'filewise' );
 		/* translators: %s: folder name. */
-		var collapseLabel = __( 'Collapse %s', 'tako-folders' );
+		var collapseLabel = __( 'Collapse %s', 'filewise' );
 
 		if ( isEditing ) {
 			row = renderEditor( folder.name, function ( name ) {
@@ -401,7 +370,7 @@
 			row = el(
 				'div',
 				{
-					className: 'tkf-row' + ( current === folder.id ? ' is-current' : '' ),
+					className: 'fw-row' + ( current === folder.id ? ' is-current' : '' ),
 					'data-drop': folder.id,
 					'data-folder': folder.id,
 					draggable: 'true',
@@ -412,7 +381,7 @@
 							'button',
 							{
 								type: 'button',
-								className: 'tkf-caret',
+								className: 'fw-caret',
 								'aria-label': sprintf( isCollapsed ? expandLabel : collapseLabel, folder.name ),
 								onClick: function () {
 									toggleCollapsed( folder.id );
@@ -420,11 +389,11 @@
 							},
 							[ icon( isCollapsed ? 'arrow-right' : 'arrow-down' ) ]
 						)
-						: el( 'span', { className: 'tkf-caret-spacer' } ),
+						: el( 'span', { className: 'fw-caret-spacer' } ),
 					el(
 						'a',
 						{
-							className: 'tkf-link',
+							className: 'fw-link',
 							href: folderUrl( folder.id ),
 							'aria-current': current === folder.id ? 'page' : null,
 							onClick: function ( event ) {
@@ -433,31 +402,27 @@
 						},
 						[
 							icon( current === folder.id ? 'open-folder' : 'category' ),
-							el( 'span', { className: 'tkf-name', text: folder.name } ),
-							el( 'span', { className: 'tkf-count', text: String( folder.count ) } ),
+							el( 'span', { className: 'fw-name', text: folder.name } ),
+							el( 'span', { className: 'fw-count', text: String( folder.count ) } ),
 						]
 					),
-					el( 'span', { className: 'tkf-actions' }, [
-						actionButton( 'plus-alt2', sprintf( /* translators: %s: folder name. */ __( 'New subfolder in %s', 'tako-folders' ), folder.name ), function () {
+					el( 'span', { className: 'fw-actions' }, [
+						actionButton( 'plus-alt2', sprintf( /* translators: %s: folder name. */ __( 'New subfolder in %s', 'filewise' ), folder.name ), function () {
 							editing = { mode: 'create', parent: folder.id };
 							collapsed = collapsed.filter( function ( id ) {
 								return id !== folder.id;
 							} );
 							render();
 						} ),
-						actionButton( 'edit', sprintf( /* translators: %s: folder name. */ __( 'Rename %s', 'tako-folders' ), folder.name ), function () {
+						actionButton( 'edit', sprintf( /* translators: %s: folder name. */ __( 'Rename %s', 'filewise' ), folder.name ), function () {
 							editing = { mode: 'rename', id: folder.id };
 							render();
 						} ),
-						cfg.download && cfg.download.enabled
-							? actionButton( 'download', sprintf( /* translators: %s: folder name. */ __( 'Download %s as ZIP', 'tako-folders' ), folder.name ), function () {
-								downloadZip( { folder: folder.id } );
-							} )
-							: null,
-						actionButton( 'trash', sprintf( /* translators: %s: folder name. */ __( 'Delete %s', 'tako-folders' ), folder.name ), function () {
+					].concat( extraActions( folder ) ).concat( [
+						actionButton( 'trash', sprintf( /* translators: %s: folder name. */ __( 'Delete %s', 'filewise' ), folder.name ), function () {
 							deleteFolder( folder );
 						} ),
-					] ),
+					] ) ),
 				]
 			);
 		}
@@ -472,7 +437,7 @@
 			},
 			[ row ]
 		);
-		item.style.setProperty( '--tkf-depth', depth );
+		item.style.setProperty( '--fw-depth', depth );
 
 		var childNodes = [];
 		if ( ! isCollapsed ) {
@@ -493,37 +458,54 @@
 	}
 
 	function createEditorItem( parent, depth ) {
-		var item = el( 'li', { className: 'tkf-new-item' }, [
+		var item = el( 'li', { className: 'fw-new-item' }, [
 			renderEditor( '', function ( name ) {
 				return createFolder( name, parent );
 			} ),
 		] );
-		item.style.setProperty( '--tkf-depth', depth );
+		item.style.setProperty( '--fw-depth', depth );
 		return item;
 	}
 
+	/**
+	 * Extra folder row actions added by add-ons through wp.hooks:
+	 * wp.hooks.addFilter( 'filewise.folderActions', 'my-plugin', function ( actions, folder, config ) { ... } );
+	 * Each action is { icon: 'dashicon-name', label: 'Text', onClick: function () {} }.
+	 *
+	 * @param {Object} folder Folder data.
+	 * @return {Array} Button elements.
+	 */
+	function extraActions( folder ) {
+		if ( ! wp.hooks ) {
+			return [];
+		}
+		return ( wp.hooks.applyFilters( 'filewise.folderActions', [], folder, cfg ) || [] ).map( function ( action ) {
+			return actionButton( action.icon, action.label, action.onClick );
+		} );
+	}
+
 	function actionButton( iconName, label, onClick ) {
-		return el( 'button', { type: 'button', className: 'tkf-action', 'aria-label': label, title: label, onClick: onClick }, [ icon( iconName ) ] );
+		return el( 'button', { type: 'button', className: 'fw-action', 'aria-label': label, title: label, onClick: onClick }, [ icon( iconName ) ] );
 	}
 
 	function specialRow( id, label, count, iconName ) {
 		return el( 'li', {}, [
 			el(
 				'div',
-				{ className: 'tkf-row' + ( current === id ? ' is-current' : '' ), 'data-drop': id },
+				{ className: 'fw-row' + ( current === id ? ' is-current' : '' ), 'data-drop': id },
 				[
-					el( 'span', { className: 'tkf-caret-spacer' } ),
+					el( 'span', { className: 'fw-caret-spacer' } ),
 					el(
 						'a',
 						{
-							className: 'tkf-link',
+							className: 'fw-link',
 							href: folderUrl( id ),
 							'aria-current': current === id ? 'page' : null,
 							onClick: function ( event ) {
 								openFolder( id, event );
 							},
 						},
-						[ icon( iconName ), el( 'span', { className: 'tkf-name', text: label } ), el( 'span', { className: 'tkf-count', text: String( count ) } ) ]
+						[ icon( iconName ), el( 'span', { className: 'fw-name', text: label } ), el( 'span', { className: 'fw-count', text: String( count ) } ) ]
 					),
 				]
 			),
@@ -533,7 +515,7 @@
 	function render() {
 		specialEl.replaceChildren(
 			specialRow( 0, cfg.typeLabel, data.total, 'portfolio' ),
-			specialRow( -1, __( 'No folder', 'tako-folders' ), data.uncategorized, 'marker' )
+			specialRow( -1, __( 'No folder', 'filewise' ), data.uncategorized, 'marker' )
 		);
 
 		var visible = visibleBySearch();
@@ -550,8 +532,8 @@
 		if ( ! nodes.length ) {
 			nodes.push(
 				el( 'li', {
-					className: 'tkf-empty',
-					text: searchTerm ? __( 'No folders found.', 'tako-folders' ) : __( 'No folders yet. Create one to get started.', 'tako-folders' ),
+					className: 'fw-empty',
+					text: searchTerm ? __( 'No folders found.', 'filewise' ) : __( 'No folders yet. Create one to get started.', 'filewise' ),
 				} )
 			);
 		}
@@ -592,9 +574,9 @@
 
 	function dragBadge( count ) {
 		var badge = el( 'div', {
-			className: 'tkf-drag-badge',
+			className: 'fw-drag-badge',
 			/* translators: %d: number of items. */
-			text: sprintf( _n( 'Move %d item', 'Move %d items', count, 'tako-folders' ), count ),
+			text: sprintf( _n( 'Move %d item', 'Move %d items', count, 'filewise' ), count ),
 		} );
 		document.body.appendChild( badge );
 		window.setTimeout( function () {
@@ -612,7 +594,7 @@
 		if ( event.dataTransfer.setDragImage ) {
 			event.dataTransfer.setDragImage( dragBadge( ids.length ), 10, 10 );
 		}
-		document.body.classList.add( 'tkf-dragging' );
+		document.body.classList.add( 'fw-dragging' );
 	}
 
 	function bindItemDragging() {
@@ -679,14 +661,14 @@
 
 	function bindDropTargets() {
 		root.addEventListener( 'dragstart', function ( event ) {
-			var row = event.target.closest && event.target.closest( '.tkf-row[data-folder]' );
+			var row = event.target.closest && event.target.closest( '.fw-row[data-folder]' );
 			if ( ! row ) {
 				return;
 			}
 			dragPayload = { kind: 'folder', id: parseInt( row.getAttribute( 'data-folder' ), 10 ) };
 			event.dataTransfer.effectAllowed = 'move';
 			event.dataTransfer.setData( DRAG_TYPE, JSON.stringify( dragPayload ) );
-			document.body.classList.add( 'tkf-dragging' );
+			document.body.classList.add( 'fw-dragging' );
 		} );
 
 		/*
@@ -697,7 +679,7 @@
 		 */
 		function dropRow( event ) {
 			var target = event.target;
-			var row = target && target.closest ? target.closest( '.tkf-row[data-drop]' ) : null;
+			var row = target && target.closest ? target.closest( '.fw-row[data-drop]' ) : null;
 			return row && root.contains( row ) ? row : null;
 		}
 
@@ -781,7 +763,7 @@
 	}
 
 	function endDrag() {
-		document.body.classList.remove( 'tkf-dragging' );
+		document.body.classList.remove( 'fw-dragging' );
 		if ( root ) {
 			root.querySelectorAll( '.is-drop-target' ).forEach( function ( node ) {
 				node.classList.remove( 'is-drop-target' );
@@ -792,34 +774,34 @@
 	/* ---------- layout ---------- */
 
 	function setHidden( hidden ) {
-		document.body.classList.toggle( 'tkf-sidebar-open', ! hidden );
+		document.body.classList.toggle( 'fw-sidebar-open', ! hidden );
 		writeStorage( STORE_HIDDEN, hidden );
 	}
 
 	function build() {
-		liveEl = el( 'div', { className: 'tkf-notice', role: 'status', 'aria-live': 'polite' } );
-		specialEl = el( 'ul', { className: 'tkf-special' } );
-		treeEl = el( 'ul', { className: 'tkf-tree', role: 'tree', 'aria-label': __( 'Folders', 'tako-folders' ) } );
+		liveEl = el( 'div', { className: 'fw-notice', role: 'status', 'aria-live': 'polite' } );
+		specialEl = el( 'ul', { className: 'fw-special' } );
+		treeEl = el( 'ul', { className: 'fw-tree', role: 'tree', 'aria-label': __( 'Folders', 'filewise' ) } );
 
 		var searchInput = el( 'input', {
 			type: 'search',
-			className: 'tkf-search',
-			placeholder: __( 'Search folders…', 'tako-folders' ),
-			'aria-label': __( 'Search folders', 'tako-folders' ),
+			className: 'fw-search',
+			placeholder: __( 'Search folders…', 'filewise' ),
+			'aria-label': __( 'Search folders', 'filewise' ),
 		} );
 		searchInput.addEventListener( 'input', function () {
 			searchTerm = searchInput.value.trim();
 			render();
 		} );
 
-		root = el( 'aside', { id: 'tkf-sidebar', className: 'tkf-sidebar', 'aria-label': __( 'Folders', 'tako-folders' ) }, [
-			el( 'div', { className: 'tkf-header' }, [
-				el( 'h2', { className: 'tkf-title', text: __( 'Folders', 'tako-folders' ) } ),
+		root = el( 'aside', { id: 'fw-sidebar', className: 'fw-sidebar', 'aria-label': __( 'Folders', 'filewise' ) }, [
+			el( 'div', { className: 'fw-header' }, [
+				el( 'h2', { className: 'fw-title', text: __( 'Folders', 'filewise' ) } ),
 				el(
 					'button',
 					{
 						type: 'button',
-						className: 'button button-small tkf-new',
+						className: 'button button-small fw-new',
 						onClick: function () {
 							editing = { mode: 'create', parent: 0 };
 							searchTerm = '';
@@ -827,15 +809,15 @@
 							render();
 						},
 					},
-					[ icon( 'plus-alt2' ), __( 'New folder', 'tako-folders' ) ]
+					[ icon( 'plus-alt2' ), __( 'New folder', 'filewise' ) ]
 				),
 				el(
 					'button',
 					{
 						type: 'button',
-						className: 'tkf-hide',
-						'aria-label': __( 'Hide folders', 'tako-folders' ),
-						title: __( 'Hide folders', 'tako-folders' ),
+						className: 'fw-hide',
+						'aria-label': __( 'Hide folders', 'filewise' ),
+						title: __( 'Hide folders', 'filewise' ),
 						onClick: function () {
 							setHidden( true );
 						},
@@ -847,8 +829,8 @@
 			specialEl,
 			treeEl,
 			el( 'p', {
-				className: 'tkf-hint',
-				text: __( 'Drag items onto a folder to move them. Drag folders to nest them.', 'tako-folders' ),
+				className: 'fw-hint',
+				text: __( 'Drag items onto a folder to move them. Drag folders to nest them.', 'filewise' ),
 			} ),
 			liveEl,
 		] );
@@ -857,12 +839,12 @@
 			'button',
 			{
 				type: 'button',
-				className: 'button tkf-show',
+				className: 'button fw-show',
 				onClick: function () {
 					setHidden( false );
 				},
 			},
-			[ icon( 'category' ), __( 'Folders', 'tako-folders' ) ]
+			[ icon( 'category' ), __( 'Folders', 'filewise' ) ]
 		);
 
 		var container = document.getElementById( 'wpbody-content' );
@@ -907,6 +889,13 @@
 			} );
 		}
 	}
+
+	// Small public API for add-ons such as Filewise Pro.
+	window.filewise = { config: cfg, announce: function ( message, isError ) {
+		if ( liveEl ) {
+			announce( message, isError );
+		}
+	} };
 
 	wp.domReady( function () {
 		if ( IS_GRID ) {

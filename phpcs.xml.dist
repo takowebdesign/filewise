@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="Tako Folders">
-	<description>WordPress Coding Standards for Tako Folders.</description>
+<ruleset name="Filewise">
+	<description>WordPress Coding Standards for Filewise.</description>
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
 	<exclude-pattern>/node_modules/*</exclude-pattern>
@@ -14,15 +14,15 @@
 	<rule ref="PHPCompatibilityWP"/>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array"><element value="tako-folders"/></property>
+			<property name="text_domain" type="array"><element value="filewise"/></property>
 		</properties>
 	</rule>
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="tako_folders"/>
-				<element value="TakoFolders"/>
-				<element value="TAKO_FOLDERS"/>
+				<element value="filewise"/>
+				<element value="Filewise"/>
+				<element value="FILEWISE"/>
 			</property>
 		</properties>
 	</rule>

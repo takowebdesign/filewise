@@ -1,11 +1,11 @@
 <?php
 /**
- * Settings page (Settings → Tako Folders).
+ * Settings page (Settings → Filewise).
  *
- * @package TakoFolders
+ * @package Filewise
  */
 
-namespace TakoFolders;
+namespace Filewise;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -16,8 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Settings {
 
-	const OPTION = 'tako_folders_settings';
-	const PAGE   = 'tako-folders';
+	const OPTION = 'filewise_settings';
+	const PAGE   = 'filewise';
 
 	/**
 	 * Default settings.
@@ -56,7 +56,7 @@ class Settings {
 		 *
 		 * @param string[] $types Post type names.
 		 */
-		return (array) apply_filters( 'tako_folders_post_types', $types );
+		return (array) apply_filters( 'filewise_post_types', $types );
 	}
 
 	/**
@@ -65,20 +65,14 @@ class Settings {
 	 * @return array<string,string> Post type name => label.
 	 */
 	public static function available_post_types() {
-		$exclude = array( 'wp_block', 'wp_navigation', 'wp_template', 'wp_template_part', 'wp_global_styles', 'wp_font_family', 'wp_font_face', 'user_request' );
-		$objects = get_post_types( array( 'show_ui' => true ), 'objects' );
-		$types   = array();
+		$types = array( 'attachment' => __( 'Media Library', 'filewise' ) );
 
-		// Media always first.
-		$types['attachment'] = __( 'Media Library', 'tako-folders' );
-
-		foreach ( $objects as $name => $object ) {
-			if ( 'attachment' === $name || in_array( $name, $exclude, true ) ) {
-				continue;
-			}
-			$types[ $name ] = $object->labels->name;
-		}
-		return $types;
+		/**
+		 * Filters the content types that can get folders (Filewise Pro adds posts, pages and custom post types).
+		 *
+		 * @param array<string,string> $types Post type name => label.
+		 */
+		return (array) apply_filters( 'filewise_available_post_types', $types );
 	}
 
 	/**
@@ -98,8 +92,8 @@ class Settings {
 	 */
 	public function menu() {
 		add_options_page(
-			__( 'Tako Folders', 'tako-folders' ),
-			__( 'Tako Folders', 'tako-folders' ),
+			__( 'Filewise', 'filewise' ),
+			__( 'Filewise', 'filewise' ),
 			'manage_options',
 			self::PAGE,
 			array( $this, 'render' )
@@ -113,7 +107,7 @@ class Settings {
 	 */
 	public function register() {
 		register_setting(
-			'tako_folders',
+			'filewise',
 			self::OPTION,
 			array(
 				'type'              => 'array',
@@ -122,30 +116,33 @@ class Settings {
 			)
 		);
 
-		add_settings_section( 'tako_folders_main', '', '__return_false', self::PAGE );
+		add_settings_section( 'filewise_main', '', '__return_false', self::PAGE );
 
 		add_settings_field(
 			'post_types',
-			__( 'Use folders for', 'tako-folders' ),
+			__( 'Use folders for', 'filewise' ),
 			array( $this, 'field_post_types' ),
 			self::PAGE,
-			'tako_folders_main'
+			'filewise_main'
 		);
 
-		add_settings_field(
-			'auto_update',
-			__( 'Updates', 'tako-folders' ),
-			array( $this, 'field_auto_update' ),
-			self::PAGE,
-			'tako_folders_main'
-		);
+		// Only the self-hosted build ships its own updater; WordPress.org handles updates itself.
+		if ( class_exists( __NAMESPACE__ . '\\Updater' ) ) {
+			add_settings_field(
+				'auto_update',
+				__( 'Updates', 'filewise' ),
+				array( $this, 'field_auto_update' ),
+				self::PAGE,
+				'filewise_main'
+			);
+		}
 
 		add_settings_field(
 			'delete_data',
-			__( 'Uninstall', 'tako-folders' ),
+			__( 'Uninstall', 'filewise' ),
 			array( $this, 'field_delete_data' ),
 			self::PAGE,
-			'tako_folders_main'
+			'filewise_main'
 		);
 	}
 
@@ -185,6 +182,10 @@ class Settings {
 			);
 		}
 		echo '</fieldset>';
+
+		if ( 1 === count( self::available_post_types() ) ) {
+			echo '<p class="description">' . esc_html__( 'Folders for posts, pages and custom post types are available in Filewise Pro.', 'filewise' ) . '</p>';
+		}
 	}
 
 	/**
@@ -198,8 +199,8 @@ class Settings {
 			'<label><input type="checkbox" name="%1$s[auto_update]" value="1" %2$s /> %3$s</label><p class="description">%4$s</p>',
 			esc_attr( self::OPTION ),
 			checked( $settings['auto_update'], true, false ),
-			esc_html__( 'Install new versions of Tako Folders automatically', 'tako-folders' ),
-			esc_html__( 'WordPress checks for updates twice a day and installs them in the background.', 'tako-folders' )
+			esc_html__( 'Install new versions of Filewise automatically', 'filewise' ),
+			esc_html__( 'WordPress checks for updates twice a day and installs them in the background.', 'filewise' )
 		);
 	}
 
@@ -214,8 +215,8 @@ class Settings {
 			'<label><input type="checkbox" name="%1$s[delete_data]" value="1" %2$s /> %3$s</label><p class="description">%4$s</p>',
 			esc_attr( self::OPTION ),
 			checked( $settings['delete_data'], true, false ),
-			esc_html__( 'Delete all folders and settings when the plugin is deleted', 'tako-folders' ),
-			esc_html__( 'Your files, posts and pages are never deleted. Only the folder structure is removed.', 'tako-folders' )
+			esc_html__( 'Delete all folders and settings when the plugin is deleted', 'filewise' ),
+			esc_html__( 'Your files, posts and pages are never deleted. Only the folder structure is removed.', 'filewise' )
 		);
 	}
 
@@ -233,7 +234,7 @@ class Settings {
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 			<form action="options.php" method="post">
 				<?php
-				settings_fields( 'tako_folders' );
+				settings_fields( 'filewise' );
 				do_settings_sections( self::PAGE );
 				submit_button();
 				?>

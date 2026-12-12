@@ -1,18 +1,18 @@
-/* Tako Folders admin styles. Uses logical properties so RTL works without a separate file. */
+/* Filewise admin styles. Uses logical properties so RTL works without a separate file. */
 
 :root {
-	--tkf-width: 260px;
-	--tkf-accent: var(--wp-admin-theme-color, #2271b1);
+	--fw-width: 260px;
+	--fw-accent: var(--wp-admin-theme-color, #2271b1);
 }
 
-.tkf-sidebar {
+.fw-sidebar {
 	display: none;
 	box-sizing: border-box;
 	position: fixed;
 	top: var(--wp-admin--admin-bar--height, 32px);
 	bottom: 0;
 	inset-inline-start: 160px;
-	width: var(--tkf-width);
+	width: var(--fw-width);
 	padding: 12px 10px 16px;
 	overflow-y: auto;
 	background: #fff;
@@ -20,61 +20,61 @@
 	z-index: 9;
 }
 
-.tkf-sidebar-open .tkf-sidebar {
+.fw-sidebar-open .fw-sidebar {
 	display: block;
 }
 
-.tkf-sidebar.is-busy {
+.fw-sidebar.is-busy {
 	cursor: progress;
 }
 
-.tkf-has-folders.tkf-sidebar-open #wpcontent,
-.tkf-has-folders.tkf-sidebar-open #wpfooter {
-	padding-inline-start: calc(var(--tkf-width) + 20px);
+.fw-has-folders.fw-sidebar-open #wpcontent,
+.fw-has-folders.fw-sidebar-open #wpfooter {
+	padding-inline-start: calc(var(--fw-width) + 20px);
 }
 
-.folded .tkf-sidebar {
+.folded .fw-sidebar {
 	inset-inline-start: 36px;
 }
 
-.tkf-show {
+.fw-show {
 	display: none !important;
 	margin: 12px 0 0 !important;
 }
 
-.tkf-has-folders:not(.tkf-sidebar-open) .tkf-show {
+.fw-has-folders:not(.fw-sidebar-open) .fw-show {
 	display: inline-flex !important;
 	align-items: center;
 	gap: 4px;
 }
 
-.tkf-header {
+.fw-header {
 	display: flex;
 	align-items: center;
 	gap: 6px;
 	margin-bottom: 10px;
 }
 
-.tkf-title {
+.fw-title {
 	flex: 1;
 	margin: 0;
 	font-size: 14px;
 	font-weight: 600;
 }
 
-.tkf-new.button {
+.fw-new.button {
 	display: inline-flex;
 	align-items: center;
 	gap: 2px;
 }
 
-.tkf-new .dashicons {
+.fw-new .dashicons {
 	font-size: 16px;
 	width: 16px;
 	height: 16px;
 }
 
-.tkf-hide {
+.fw-hide {
 	padding: 2px;
 	border: 0;
 	background: none;
@@ -83,91 +83,91 @@
 	border-radius: 2px;
 }
 
-.tkf-hide:hover,
-.tkf-hide:focus {
-	color: var(--tkf-accent);
+.fw-hide:hover,
+.fw-hide:focus {
+	color: var(--fw-accent);
 }
 
-.tkf-search {
+.fw-search {
 	width: 100%;
 	margin: 0 0 8px;
 }
 
-.tkf-sidebar .dashicons {
+.fw-sidebar .dashicons {
 	position: static;
 }
 
 /* Undo core's file-editor tree styles, which also target [role="treeitem"]. */
-.tkf-sidebar .tkf-tree span.dashicons[aria-hidden] {
+.fw-sidebar .fw-tree span.dashicons[aria-hidden] {
 	display: inline-block;
 	position: static;
 	font-size: 20px;
 	pointer-events: none;
 }
 
-.tkf-sidebar .tkf-tree .tkf-caret span.dashicons[aria-hidden],
-.tkf-sidebar .tkf-tree .tkf-action span.dashicons[aria-hidden] {
+.fw-sidebar .fw-tree .fw-caret span.dashicons[aria-hidden],
+.fw-sidebar .fw-tree .fw-action span.dashicons[aria-hidden] {
 	font-size: 16px;
 }
 
-.tkf-sidebar ul {
+.fw-sidebar ul {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.tkf-sidebar li {
+.fw-sidebar li {
 	margin: 0;
 }
 
-.tkf-special {
+.fw-special {
 	padding-bottom: 6px !important;
 	margin-bottom: 6px !important;
 	border-bottom: 1px solid #f0f0f1;
 }
 
-.tkf-row {
+.fw-row {
 	display: flex;
 	align-items: center;
 	min-height: 32px;
-	padding-inline-start: calc(var(--tkf-depth, 0) * 14px);
+	padding-inline-start: calc(var(--fw-depth, 0) * 14px);
 	border-radius: 4px;
 	position: relative;
 }
 
-.tkf-row:hover,
-.tkf-row:focus-within {
+.fw-row:hover,
+.fw-row:focus-within {
 	background: #f6f7f7;
 }
 
-.tkf-row.is-current {
+.fw-row.is-current {
 	background: #f0f6fc;
 }
 
-.tkf-row.is-current .tkf-link {
-	color: var(--tkf-accent);
+.fw-row.is-current .fw-link {
+	color: var(--fw-accent);
 	font-weight: 600;
 }
 
-.tkf-row.is-drop-target {
-	background: var(--tkf-accent);
-	outline: 2px solid var(--tkf-accent);
+.fw-row.is-drop-target {
+	background: var(--fw-accent);
+	outline: 2px solid var(--fw-accent);
 }
 
-.tkf-row.is-drop-target .tkf-link,
-.tkf-row.is-drop-target .tkf-count,
-.tkf-row.is-drop-target .dashicons {
+.fw-row.is-drop-target .fw-link,
+.fw-row.is-drop-target .fw-count,
+.fw-row.is-drop-target .dashicons {
 	color: #fff;
 }
 
-.tkf-caret,
-.tkf-caret-spacer {
+.fw-caret,
+.fw-caret-spacer {
 	flex: 0 0 20px;
 	width: 20px;
 	height: 20px;
 }
 
-.tkf-caret {
+.fw-caret {
 	padding: 0;
 	border: 0;
 	background: none;
@@ -175,14 +175,14 @@
 	cursor: pointer;
 }
 
-.tkf-caret .dashicons {
+.fw-caret .dashicons {
 	font-size: 16px;
 	width: 16px;
 	height: 16px;
 	line-height: 20px;
 }
 
-.tkf-link {
+.fw-link {
 	display: flex;
 	flex: 1;
 	align-items: center;
@@ -193,25 +193,25 @@
 	text-decoration: none;
 }
 
-.tkf-link:focus {
-	box-shadow: 0 0 0 2px var(--tkf-accent);
+.fw-link:focus {
+	box-shadow: 0 0 0 2px var(--fw-accent);
 	outline: none;
 	border-radius: 2px;
 }
 
-.tkf-link .dashicons {
+.fw-link .dashicons {
 	flex: 0 0 20px;
 	color: #8c8f94;
 }
 
-.tkf-name {
+.fw-name {
 	flex: 1;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-.tkf-count {
+.fw-count {
 	flex: 0 0 auto;
 	min-width: 18px;
 	padding: 0 6px;
@@ -223,22 +223,22 @@
 	text-align: center;
 }
 
-.tkf-actions {
+.fw-actions {
 	display: none;
 	flex: 0 0 auto;
 }
 
-.tkf-row:hover .tkf-actions,
-.tkf-row:focus-within .tkf-actions {
+.fw-row:hover .fw-actions,
+.fw-row:focus-within .fw-actions {
 	display: inline-flex;
 }
 
-.tkf-row:hover .tkf-count,
-.tkf-row:focus-within .tkf-count {
+.fw-row:hover .fw-count,
+.fw-row:focus-within .fw-count {
 	display: none;
 }
 
-.tkf-action {
+.fw-action {
 	padding: 2px;
 	border: 0;
 	background: none;
@@ -247,103 +247,103 @@
 	border-radius: 2px;
 }
 
-.tkf-action:hover,
-.tkf-action:focus {
-	color: var(--tkf-accent);
-	box-shadow: 0 0 0 1px var(--tkf-accent);
+.fw-action:hover,
+.fw-action:focus {
+	color: var(--fw-accent);
+	box-shadow: 0 0 0 1px var(--fw-accent);
 	outline: none;
 }
 
-.tkf-action .dashicons {
+.fw-action .dashicons {
 	font-size: 16px;
 	width: 16px;
 	height: 16px;
 }
 
-.tkf-row-editing {
+.fw-row-editing {
 	gap: 6px;
-	padding-inline-start: calc(var(--tkf-depth, 0) * 14px + 20px);
+	padding-inline-start: calc(var(--fw-depth, 0) * 14px + 20px);
 }
 
-.tkf-new-item {
-	--tkf-depth: inherit;
+.fw-new-item {
+	--fw-depth: inherit;
 }
 
-.tkf-edit-input {
+.fw-edit-input {
 	flex: 1;
 	min-width: 0;
 	min-height: 28px !important;
 }
 
-.tkf-empty,
-.tkf-hint {
+.fw-empty,
+.fw-hint {
 	padding: 8px 4px;
 	color: #646970;
 	font-size: 12px;
 }
 
-.tkf-notice {
+.fw-notice {
 	position: sticky;
 	bottom: 0;
 	padding: 0;
 	font-size: 12px;
 }
 
-.tkf-notice.is-visible {
+.fw-notice.is-visible {
 	padding: 8px 10px;
 	border-inline-start: 4px solid #00a32a;
 	background: #f0f6fc;
 }
 
-.tkf-notice.is-error {
+.fw-notice.is-error {
 	border-color: #d63638;
 	background: #fcf0f1;
 }
 
 /* Draggable items */
-.tkf-has-folders #the-list tr[draggable="true"] {
+.fw-has-folders #the-list tr[draggable="true"] {
 	cursor: grab;
 }
 
-.tkf-has-folders #the-list tr[draggable="true"] a,
-.tkf-has-folders #the-list tr[draggable="true"] input {
+.fw-has-folders #the-list tr[draggable="true"] a,
+.fw-has-folders #the-list tr[draggable="true"] input {
 	cursor: pointer;
 }
 
-.tkf-row-removed {
+.fw-row-removed {
 	opacity: 0;
 	transition: opacity 0.3s;
 }
 
-.tkf-dragging .tkf-sidebar {
+.fw-dragging .fw-sidebar {
 	box-shadow: inset 0 0 0 2px #c3c4c7;
 }
 
-.tkf-drag-badge {
+.fw-drag-badge {
 	position: absolute;
 	top: -100px;
 	inset-inline-start: -100px;
 	padding: 4px 10px;
 	border-radius: 12px;
-	background: var(--tkf-accent);
+	background: var(--fw-accent);
 	color: #fff;
 	font-size: 12px;
 	white-space: nowrap;
 }
 
 /* Media modal toolbar filter: fit three dropdowns on one line. */
-.media-modal-content .media-frame .media-toolbar-secondary:has(.tkf-media-filter) select.attachment-filters {
+.media-modal-content .media-frame .media-toolbar-secondary:has(.fw-media-filter) select.attachment-filters {
 	width: calc(33% - 12px);
 }
 
 @media screen and (max-width: 960px) {
-	.auto-fold .tkf-sidebar {
+	.auto-fold .fw-sidebar {
 		inset-inline-start: 36px;
 	}
 }
 
 @media screen and (max-width: 782px) {
-	.tkf-sidebar {
+	.fw-sidebar {
 		position: static;
 		width: auto;
 		max-height: 50vh;
@@ -351,29 +351,20 @@
 		border: 1px solid #dcdcde;
 	}
 
-	.tkf-has-folders.tkf-sidebar-open #wpcontent,
-	.tkf-has-folders.tkf-sidebar-open #wpfooter {
+	.fw-has-folders.fw-sidebar-open #wpcontent,
+	.fw-has-folders.fw-sidebar-open #wpfooter {
 		padding-inline-start: 10px;
 	}
 
-	.tkf-actions {
+	.fw-actions {
 		display: inline-flex;
 	}
 
-	.tkf-row:hover .tkf-count {
+	.fw-row:hover .fw-count {
 		display: inline;
 	}
 }
 
-.tkf-hidden-form {
+.fw-hidden-form {
 	display: none;
-}
-
-.media-frame:not(.mode-select) .tkf-download-selected {
-	display: none !important;
-}
-
-.media-frame .media-toolbar .tkf-download-selected {
-	margin-top: 11px;
-	margin-inline-end: 10px;
 }

@@ -1,5 +1,5 @@
 /**
- * Tako Folders: folder filter for the media modal and the media grid,
+ * Filewise: folder filter for the media modal and the media grid,
  * plus "upload into the selected folder".
  *
  * Runs immediately (not on DOM ready) so the view override is in place
@@ -13,14 +13,14 @@
 	}
 
 	var __ = wp.i18n.__;
-	var cfg = window.takoFoldersMedia || {};
-	var PARAM = cfg.param || 'tkf_folder';
-	var ENDPOINT = '/tako-folders/v1/folders/attachment';
+	var cfg = window.filewiseMedia || {};
+	var PARAM = cfg.param || 'filewise_folder';
+	var ENDPOINT = '/filewise/v1/folders/attachment';
 
 	/**
 	 * Tiny shared store so the sidebar and the modal filter stay in sync.
 	 */
-	var store = window.takoFoldersStore = window.takoFoldersStore || {
+	var store = window.filewiseStore = window.filewiseStore || {
 		data: cfg.data || { folders: [], total: 0, uncategorized: 0 },
 		listeners: [],
 		set: function ( data ) {
@@ -82,8 +82,8 @@
 	}
 
 	var FolderFilter = wp.media.view.AttachmentFilters.extend( {
-		id: 'tkf-media-folder-filter',
-		className: 'attachment-filters tkf-media-filter',
+		id: 'fw-media-folder-filter',
+		className: 'attachment-filters fw-media-filter',
 
 		initialize: function () {
 			wp.media.view.AttachmentFilters.prototype.initialize.apply( this, arguments );
@@ -99,11 +99,11 @@
 
 			prop = {};
 			prop[ PARAM ] = null;
-			filters.all = { text: _.escape( __( 'All folders', 'tako-folders' ) ), props: prop, priority: 10 };
+			filters.all = { text: _.escape( __( 'All folders', 'filewise' ) ), props: prop, priority: 10 };
 
 			prop = {};
 			prop[ PARAM ] = -1;
-			filters.none = { text: _.escape( __( 'No folder', 'tako-folders' ) ), props: prop, priority: 20 };
+			filters.none = { text: _.escape( __( 'No folder', 'filewise' ) ), props: prop, priority: 20 };
 
 			flatten( store.data.folders || [], 0, 0 ).forEach( function ( folder, index ) {
 				var p = {};
@@ -145,15 +145,15 @@
 			}
 
 			this.toolbar.set(
-				'tkfFolderLabel',
+				'fwFolderLabel',
 				new wp.media.view.Label( {
-					value: __( 'Filter by folder', 'tako-folders' ),
-					attributes: { for: 'tkf-media-folder-filter' },
+					value: __( 'Filter by folder', 'filewise' ),
+					attributes: { for: 'fw-media-folder-filter' },
 					priority: -71,
 				} ).render()
 			);
 			this.toolbar.set(
-				'tkfFolderFilter',
+				'fwFolderFilter',
 				new FolderFilter( {
 					controller: this.controller,
 					model: this.collection.props,
@@ -164,49 +164,6 @@
 			var controller = this.controller;
 			this.listenTo( this.collection.props, 'change:' + PARAM, function ( model, value ) {
 				setUploadFolder( controller, value );
-			} );
-
-			this.addDownloadButton();
-		},
-
-		/**
-		 * Media Library grid: "Download" button while in bulk select mode.
-		 */
-		addDownloadButton: function () {
-			var dl = cfg.download || {};
-			var controller = this.controller;
-			if ( ! dl.enabled || ! wp.media.view.MediaFrame.Manage || ! ( controller instanceof wp.media.view.MediaFrame.Manage ) ) {
-				return;
-			}
-
-			var button = new wp.media.view.Button( {
-				text: __( 'Download', 'tako-folders' ),
-				className: 'tkf-download-selected',
-				disabled: true,
-				priority: -55,
-				controller: controller,
-				click: function () {
-					var ids = controller.state().get( 'selection' ).pluck( 'id' );
-					if ( ids.length && window.takoFoldersDownload ) {
-						window.takoFoldersDownload( { ids: ids } );
-					}
-				},
-			} ).render();
-
-			this.toolbar.set( 'tkfDownload', button );
-
-			var selection = controller.state().get( 'selection' );
-			var update = function () {
-				button.model.set( 'disabled', ! selection.length );
-			};
-			this.listenTo( selection, 'add remove reset', update );
-			// Core hides toolbar items when bulk select starts; show ours again after it.
-			// Outside bulk select the button is hidden by CSS (.media-frame:not(.mode-select)).
-			this.listenTo( controller, 'select:activate', function () {
-				_.defer( function () {
-					button.$el.show();
-					update();
-				} );
 			} );
 		},
 	} );

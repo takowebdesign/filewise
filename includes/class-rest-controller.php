@@ -2,17 +2,17 @@
 /**
  * REST API endpoints used by the folder sidebar.
  *
- * Routes (namespace tako-folders/v1):
+ * Routes (namespace filewise/v1):
  *   GET    /folders/{post_type}            Folder list with counts.
  *   POST   /folders/{post_type}            Create a folder.
  *   POST   /folders/{post_type}/{id}       Rename or move a folder.
  *   DELETE /folders/{post_type}/{id}       Delete a folder (items are kept).
  *   POST   /folders/{post_type}/assign     Move items into a folder.
  *
- * @package TakoFolders
+ * @package Filewise
  */
 
-namespace TakoFolders;
+namespace Filewise;
 
 use WP_Error;
 use WP_REST_Request;
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Rest_Controller {
 
-	const NAMESPACE_V1 = 'tako-folders/v1';
+	const NAMESPACE_V1 = 'filewise/v1';
 
 	/**
 	 * Maximum items moved per request.
@@ -155,10 +155,10 @@ class Rest_Controller {
 		$post_type = (string) $request['post_type'];
 
 		if ( ! Taxonomy::is_enabled( $post_type ) ) {
-			return new WP_Error( 'tako_folders_disabled', __( 'Folders are not enabled for this content type.', 'tako-folders' ), array( 'status' => 404 ) );
+			return new WP_Error( 'filewise_disabled', __( 'Folders are not enabled for this content type.', 'filewise' ), array( 'status' => 404 ) );
 		}
 		if ( ! current_user_can( Taxonomy::capability( $post_type ) ) ) {
-			return new WP_Error( 'rest_forbidden', __( 'Sorry, you are not allowed to manage these folders.', 'tako-folders' ), array( 'status' => rest_authorization_required_code() ) );
+			return new WP_Error( 'rest_forbidden', __( 'Sorry, you are not allowed to manage these folders.', 'filewise' ), array( 'status' => rest_authorization_required_code() ) );
 		}
 		return true;
 	}
@@ -185,10 +185,10 @@ class Rest_Controller {
 		$parent    = (int) $request['parent'];
 
 		if ( '' === $name ) {
-			return new WP_Error( 'tako_folders_empty_name', __( 'Please enter a folder name.', 'tako-folders' ), array( 'status' => 400 ) );
+			return new WP_Error( 'filewise_empty_name', __( 'Please enter a folder name.', 'filewise' ), array( 'status' => 400 ) );
 		}
 		if ( $parent && ! Taxonomy::folder_exists( $parent, $post_type ) ) {
-			return new WP_Error( 'tako_folders_invalid_parent', __( 'The parent folder does not exist.', 'tako-folders' ), array( 'status' => 400 ) );
+			return new WP_Error( 'filewise_invalid_parent', __( 'The parent folder does not exist.', 'filewise' ), array( 'status' => 400 ) );
 		}
 
 		$result = wp_insert_term( $name, Taxonomy::name( $post_type ), array( 'parent' => $parent ) );
@@ -217,7 +217,7 @@ class Rest_Controller {
 		$id        = (int) $request['id'];
 
 		if ( ! Taxonomy::folder_exists( $id, $post_type ) ) {
-			return new WP_Error( 'tako_folders_not_found', __( 'Folder not found.', 'tako-folders' ), array( 'status' => 404 ) );
+			return new WP_Error( 'filewise_not_found', __( 'Folder not found.', 'filewise' ), array( 'status' => 404 ) );
 		}
 
 		$args = array();
@@ -225,7 +225,7 @@ class Rest_Controller {
 		if ( null !== $request['name'] ) {
 			$name = trim( (string) $request['name'] );
 			if ( '' === $name ) {
-				return new WP_Error( 'tako_folders_empty_name', __( 'Please enter a folder name.', 'tako-folders' ), array( 'status' => 400 ) );
+				return new WP_Error( 'filewise_empty_name', __( 'Please enter a folder name.', 'filewise' ), array( 'status' => 400 ) );
 			}
 			$args['name'] = $name;
 		}
@@ -234,11 +234,11 @@ class Rest_Controller {
 			$parent = (int) $request['parent'];
 			if ( $parent ) {
 				if ( ! Taxonomy::folder_exists( $parent, $post_type ) ) {
-					return new WP_Error( 'tako_folders_invalid_parent', __( 'The parent folder does not exist.', 'tako-folders' ), array( 'status' => 400 ) );
+					return new WP_Error( 'filewise_invalid_parent', __( 'The parent folder does not exist.', 'filewise' ), array( 'status' => 400 ) );
 				}
 				// A folder cannot be moved into itself or one of its own subfolders.
 				if ( $parent === $id || in_array( $id, get_ancestors( $parent, $taxonomy, 'taxonomy' ), true ) ) {
-					return new WP_Error( 'tako_folders_invalid_parent', __( 'A folder cannot be moved into itself.', 'tako-folders' ), array( 'status' => 400 ) );
+					return new WP_Error( 'filewise_invalid_parent', __( 'A folder cannot be moved into itself.', 'filewise' ), array( 'status' => 400 ) );
 				}
 			}
 			$args['parent'] = $parent;
@@ -266,12 +266,12 @@ class Rest_Controller {
 		$id        = (int) $request['id'];
 
 		if ( ! Taxonomy::folder_exists( $id, $post_type ) ) {
-			return new WP_Error( 'tako_folders_not_found', __( 'Folder not found.', 'tako-folders' ), array( 'status' => 404 ) );
+			return new WP_Error( 'filewise_not_found', __( 'Folder not found.', 'filewise' ), array( 'status' => 404 ) );
 		}
 
 		$result = wp_delete_term( $id, Taxonomy::name( $post_type ) );
 		if ( is_wp_error( $result ) || ! $result ) {
-			return new WP_Error( 'tako_folders_delete_failed', __( 'The folder could not be deleted.', 'tako-folders' ), array( 'status' => 500 ) );
+			return new WP_Error( 'filewise_delete_failed', __( 'The folder could not be deleted.', 'filewise' ), array( 'status' => 500 ) );
 		}
 
 		return rest_ensure_response( array( 'tree' => Taxonomy::tree( $post_type ) ) );
@@ -288,7 +288,7 @@ class Rest_Controller {
 		$folder    = (int) $request['folder'];
 
 		if ( $folder && ! Taxonomy::folder_exists( $folder, $post_type ) ) {
-			return new WP_Error( 'tako_folders_not_found', __( 'Folder not found.', 'tako-folders' ), array( 'status' => 404 ) );
+			return new WP_Error( 'filewise_not_found', __( 'Folder not found.', 'filewise' ), array( 'status' => 404 ) );
 		}
 
 		$allowed = array();

@@ -2,10 +2,10 @@
 /**
  * Main plugin bootstrap.
  *
- * @package TakoFolders
+ * @package Filewise
  */
 
-namespace TakoFolders;
+namespace Filewise;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -48,13 +48,16 @@ final class Plugin {
 		if ( is_admin() ) {
 			( new Settings() )->hooks();
 			( new Admin() )->hooks();
-			( new Download() )->hooks();
 		}
 
-		// Update checks run in admin and during cron, so always hook them.
-		( new Updater() )->hooks();
+		( new Migration() )->hooks();
 
-		add_filter( 'plugin_action_links_' . plugin_basename( TAKO_FOLDERS_FILE ), array( $this, 'action_links' ) );
+		// Update checks run in admin and during cron, so always hook them.
+		if ( class_exists( __NAMESPACE__ . '\\Updater' ) ) {
+			( new Updater() )->hooks();
+		}
+
+		add_filter( 'plugin_action_links_' . plugin_basename( FILEWISE_FILE ), array( $this, 'action_links' ) );
 	}
 
 	/**
@@ -63,7 +66,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'tako-folders', false, dirname( plugin_basename( TAKO_FOLDERS_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'filewise', false, dirname( plugin_basename( FILEWISE_FILE ) ) . '/languages' );
 	}
 
 	/**
@@ -74,7 +77,7 @@ final class Plugin {
 	 */
 	public function action_links( $links ) {
 		$url = admin_url( 'options-general.php?page=' . Settings::PAGE );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'tako-folders' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'filewise' ) . '</a>' );
 		return $links;
 	}
 
@@ -84,6 +87,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public static function activate() {
+		Migration::maybe_migrate();
 		if ( false === get_option( Settings::OPTION ) ) {
 			add_option( Settings::OPTION, Settings::defaults() );
 		}

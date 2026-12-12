@@ -2,10 +2,10 @@
 /**
  * Admin screens: assets, list filtering, bulk actions and upload-to-folder.
  *
- * @package TakoFolders
+ * @package Filewise
  */
 
-namespace TakoFolders;
+namespace Filewise;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -19,7 +19,7 @@ class Admin {
 	/**
 	 * Query/GET parameter that holds the active folder.
 	 */
-	const PARAM = 'tkf_folder';
+	const PARAM = 'filewise_folder';
 
 	/**
 	 * Post type of the current folder-enabled list screen, if any.
@@ -80,21 +80,6 @@ class Admin {
 	}
 
 	/**
-	 * Download settings shared with the scripts.
-	 *
-	 * @return array
-	 */
-	private function download_config() {
-		$can = Download::can_download();
-		return array(
-			'enabled' => $can,
-			'url'     => $can ? admin_url( 'admin-post.php' ) : '',
-			'action'  => Download::ACTION,
-			'nonce'   => $can ? wp_create_nonce( Download::ACTION ) : '',
-		);
-	}
-
-	/**
 	 * Add a body class on folder-enabled screens.
 	 *
 	 * @param string $classes Space-separated classes.
@@ -102,7 +87,7 @@ class Admin {
 	 */
 	public function body_class( $classes ) {
 		if ( $this->screen_post_type ) {
-			$classes .= ' tkf-has-folders';
+			$classes .= ' fw-has-folders';
 		}
 		return $classes;
 	}
@@ -124,29 +109,28 @@ class Admin {
 			$mode = $mode ? $mode : 'grid';
 		}
 
-		$deps = array( 'wp-api-fetch', 'wp-i18n', 'wp-dom-ready' );
+		$deps = array( 'wp-api-fetch', 'wp-i18n', 'wp-dom-ready', 'wp-hooks' );
 		if ( 'grid' === $mode ) {
 			wp_enqueue_media();
-			$deps[] = 'tako-folders-media';
+			$deps[] = 'filewise-media';
 		}
 
-		wp_enqueue_style( 'tako-folders', TAKO_FOLDERS_URL . 'assets/css/folders.css', array(), TAKO_FOLDERS_VERSION );
-		wp_enqueue_script( 'tako-folders', TAKO_FOLDERS_URL . 'assets/js/folders.js', $deps, TAKO_FOLDERS_VERSION, true );
-		wp_set_script_translations( 'tako-folders', 'tako-folders', TAKO_FOLDERS_DIR . 'languages' );
+		wp_enqueue_style( 'filewise', FILEWISE_URL . 'assets/css/folders.css', array(), FILEWISE_VERSION );
+		wp_enqueue_script( 'filewise', FILEWISE_URL . 'assets/js/folders.js', $deps, FILEWISE_VERSION, true );
+		wp_set_script_translations( 'filewise', 'filewise', FILEWISE_DIR . 'languages' );
 
 		$object = get_post_type_object( $post_type );
 
 		wp_add_inline_script(
-			'tako-folders',
-			'window.takoFolders = ' . wp_json_encode(
+			'filewise',
+			'window.filewiseConfig = ' . wp_json_encode(
 				array(
 					'postType'  => $post_type,
-					'typeLabel' => 'attachment' === $post_type ? __( 'All media', 'tako-folders' ) : $object->labels->all_items,
+					'typeLabel' => 'attachment' === $post_type ? __( 'All media', 'filewise' ) : $object->labels->all_items,
 					'mode'      => $mode,
 					'current'   => $this->requested_folder(),
 					'param'     => self::PARAM,
 					'data'      => Taxonomy::tree( $post_type ),
-					'download'  => 'attachment' === $post_type ? $this->download_config() : array( 'enabled' => false ),
 				)
 			) . ';',
 			'before'
@@ -162,20 +146,19 @@ class Admin {
 		if ( ! Taxonomy::is_enabled( 'attachment' ) || ! current_user_can( Taxonomy::capability( 'attachment' ) ) ) {
 			return;
 		}
-		if ( wp_script_is( 'tako-folders-media', 'enqueued' ) ) {
+		if ( wp_script_is( 'filewise-media', 'enqueued' ) ) {
 			return;
 		}
 
-		wp_enqueue_style( 'tako-folders', TAKO_FOLDERS_URL . 'assets/css/folders.css', array(), TAKO_FOLDERS_VERSION );
-		wp_enqueue_script( 'tako-folders-media', TAKO_FOLDERS_URL . 'assets/js/media.js', array( 'media-views', 'wp-api-fetch', 'wp-i18n' ), TAKO_FOLDERS_VERSION, true );
-		wp_set_script_translations( 'tako-folders-media', 'tako-folders', TAKO_FOLDERS_DIR . 'languages' );
+		wp_enqueue_style( 'filewise', FILEWISE_URL . 'assets/css/folders.css', array(), FILEWISE_VERSION );
+		wp_enqueue_script( 'filewise-media', FILEWISE_URL . 'assets/js/media.js', array( 'media-views', 'wp-api-fetch', 'wp-i18n' ), FILEWISE_VERSION, true );
+		wp_set_script_translations( 'filewise-media', 'filewise', FILEWISE_DIR . 'languages' );
 		wp_add_inline_script(
-			'tako-folders-media',
-			'window.takoFoldersMedia = ' . wp_json_encode(
+			'filewise-media',
+			'window.filewiseMedia = ' . wp_json_encode(
 				array(
-					'param'    => self::PARAM,
-					'data'     => Taxonomy::tree( 'attachment' ),
-					'download' => $this->download_config(),
+					'param' => self::PARAM,
+					'data'  => Taxonomy::tree( 'attachment' ),
 				)
 			) . ';',
 			'before'
@@ -278,17 +261,13 @@ class Admin {
 	 */
 	public function bulk_actions( $actions ) {
 		$tree    = Taxonomy::tree( $this->screen_post_type );
-		$options = array( 'tkf_move_0' => esc_html__( 'Remove from folder', 'tako-folders' ) );
+		$options = array( 'filewise_move_0' => esc_html__( 'Remove from folder', 'filewise' ) );
 
 		foreach ( $this->flatten( $tree['folders'] ) as $folder ) {
-			$options[ 'tkf_move_' . $folder['id'] ] = esc_html( str_repeat( '— ', $folder['depth'] ) . $folder['name'] );
+			$options[ 'filewise_move_' . $folder['id'] ] = esc_html( str_repeat( '— ', $folder['depth'] ) . $folder['name'] );
 		}
 
-		if ( 'attachment' === $this->screen_post_type && Download::can_download() ) {
-			$actions['tkf_download'] = esc_html__( 'Download as ZIP', 'tako-folders' );
-		}
-
-		$actions[ __( 'Move to folder', 'tako-folders' ) ] = $options;
+		$actions[ __( 'Move to folder', 'filewise' ) ] = $options;
 		return $actions;
 	}
 
@@ -301,16 +280,12 @@ class Admin {
 	 * @return string
 	 */
 	public function handle_bulk_action( $redirect_to, $action, $post_ids ) {
-		if ( 'tkf_download' === $action && 'attachment' === $this->screen_post_type ) {
-			( new Download() )->send_ids( array_map( 'absint', (array) $post_ids ) ); // Exits.
-		}
-
-		if ( 0 !== strpos( (string) $action, 'tkf_move_' ) || ! $this->screen_post_type ) {
+		if ( 0 !== strpos( (string) $action, 'filewise_move_' ) || ! $this->screen_post_type ) {
 			return $redirect_to;
 		}
 
 		$post_type = $this->screen_post_type;
-		$folder    = absint( substr( $action, strlen( 'tkf_move_' ) ) );
+		$folder    = absint( substr( $action, strlen( 'filewise_move_' ) ) );
 
 		if ( $folder && ! Taxonomy::folder_exists( $folder, $post_type ) ) {
 			return $redirect_to;
@@ -324,7 +299,7 @@ class Admin {
 		}
 
 		$moved = $ids ? Taxonomy::assign( $ids, $folder, $post_type ) : 0;
-		return add_query_arg( 'tkf_moved', $moved, $redirect_to );
+		return add_query_arg( 'filewise_moved', $moved, $redirect_to );
 	}
 
 	/**
@@ -334,16 +309,16 @@ class Admin {
 	 */
 	public function bulk_notice() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only.
-		if ( ! $this->screen_post_type || ! isset( $_GET['tkf_moved'] ) ) {
+		if ( ! $this->screen_post_type || ! isset( $_GET['filewise_moved'] ) ) {
 			return;
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only.
-		$moved = absint( $_GET['tkf_moved'] );
+		$moved = absint( $_GET['filewise_moved'] );
 		wp_admin_notice(
 			esc_html(
 				sprintf(
 					/* translators: %d: number of moved items. */
-					_n( '%d item moved.', '%d items moved.', $moved, 'tako-folders' ),
+					_n( '%d item moved.', '%d items moved.', $moved, 'filewise' ),
 					$moved
 				)
 			),

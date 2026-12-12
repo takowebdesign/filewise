@@ -5,10 +5,10 @@
  * Each enabled post type gets its own private, hierarchical taxonomy so that
  * media folders, post folders and page folders stay separate.
  *
- * @package TakoFolders
+ * @package Filewise
  */
 
-namespace TakoFolders;
+namespace Filewise;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -26,9 +26,9 @@ class Taxonomy {
 	 * @return string
 	 */
 	public static function name( $post_type ) {
-		$name = 'tkf_folder_' . $post_type;
+		$name = 'filewise_' . $post_type;
 		if ( strlen( $name ) > 32 ) {
-			$name = 'tkf_f_' . substr( md5( $post_type ), 0, 20 );
+			$name = 'filewise_h_' . substr( md5( $post_type ), 0, 20 );
 		}
 		return $name;
 	}
@@ -64,7 +64,7 @@ class Taxonomy {
 		 * @param string $cap       Capability.
 		 * @param string $post_type Post type name.
 		 */
-		return (string) apply_filters( 'tako_folders_capability', $cap, $post_type );
+		return (string) apply_filters( 'filewise_capability', $cap, $post_type );
 	}
 
 	/**
@@ -84,8 +84,8 @@ class Taxonomy {
 				$post_type,
 				array(
 					'labels'                => array(
-						'name'          => __( 'Folders', 'tako-folders' ),
-						'singular_name' => __( 'Folder', 'tako-folders' ),
+						'name'          => __( 'Folders', 'filewise' ),
+						'singular_name' => __( 'Folder', 'filewise' ),
 					),
 					'public'                => false,
 					'publicly_queryable'    => false,
@@ -255,7 +255,7 @@ class Taxonomy {
 		 * @param int    $folder    Folder term ID, 0 when removed from folders.
 		 * @param string $post_type Post type name.
 		 */
-		do_action( 'tako_folders_items_moved', $ids, $folder, $post_type );
+		do_action( 'filewise_items_moved', $ids, $folder, $post_type );
 
 		return $moved;
 	}

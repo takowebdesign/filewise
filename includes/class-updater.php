@@ -5,16 +5,16 @@
  * Uses the core "Update URI" header and the update_plugins_{$hostname} filter
  * (WordPress 5.8+). To publish an update: bump the version, push, and create
  * a GitHub release tagged with the version (e.g. v0.2.0). Attaching a
- * tako-folders.zip asset is optional: without one the release's source zip is
- * used and its folder is renamed to tako-folders during the update.
+ * filewise.zip asset is optional: without one the release's source zip is
+ * used and its folder is renamed to filewise during the update.
  *
  * If the plugin is ever submitted to WordPress.org, delete this file and the
  * Update URI header: WordPress.org handles updates itself.
  *
- * @package TakoFolders
+ * @package Filewise
  */
 
-namespace TakoFolders;
+namespace Filewise;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -25,8 +25,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Updater {
 
-	const SLUG      = 'tako-folders';
-	const TRANSIENT = 'tako_folders_release';
+	const SLUG      = 'filewise';
+	const TRANSIENT = 'filewise_release';
 
 	/**
 	 * Register hooks.
@@ -34,7 +34,7 @@ class Updater {
 	 * @return void
 	 */
 	public function hooks() {
-		if ( defined( 'TAKO_FOLDERS_DISABLE_UPDATES' ) && TAKO_FOLDERS_DISABLE_UPDATES ) {
+		if ( defined( 'FILEWISE_DISABLE_UPDATES' ) && FILEWISE_DISABLE_UPDATES ) {
 			return;
 		}
 		add_filter( 'update_plugins_github.com', array( $this, 'check' ), 10, 3 );
@@ -43,7 +43,7 @@ class Updater {
 		add_filter( 'upgrader_source_selection', array( $this, 'fix_folder_name' ), 10, 4 );
 		add_filter( 'auto_update_plugin', array( $this, 'auto_update' ), 10, 2 );
 		add_filter( 'plugin_row_meta', array( $this, 'row_link' ), 10, 2 );
-		add_action( 'admin_post_tako_folders_check_updates', array( $this, 'check_now' ) );
+		add_action( 'admin_post_filewise_check_updates', array( $this, 'check_now' ) );
 		add_action( 'admin_notices', array( $this, 'check_notice' ) );
 	}
 
@@ -58,7 +58,7 @@ class Updater {
 		 *
 		 * @param string $repo Repository as owner/name.
 		 */
-		return (string) apply_filters( 'tako_folders_update_repo', 'takowebdesign/tako-folders' );
+		return (string) apply_filters( 'filewise_update_repo', 'takowebdesign/filewise' );
 	}
 
 	/**
@@ -117,7 +117,7 @@ class Updater {
 	 * @return array|false
 	 */
 	public function check( $update, $plugin_data, $plugin_file ) {
-		if ( plugin_basename( TAKO_FOLDERS_FILE ) !== $plugin_file ) {
+		if ( plugin_basename( FILEWISE_FILE ) !== $plugin_file ) {
 			return $update;
 		}
 
@@ -157,7 +157,7 @@ class Updater {
 		}
 
 		return (object) array(
-			'name'          => 'Tako Folders',
+			'name'          => 'Filewise',
 			'slug'          => self::SLUG,
 			'version'       => $release['version'],
 			'author'        => 'Tako Web Design',
@@ -182,7 +182,7 @@ class Updater {
 	public function fix_folder_name( $source, $remote_source, $upgrader, $hook_extra = array() ) {
 		global $wp_filesystem;
 
-		if ( empty( $hook_extra['plugin'] ) || plugin_basename( TAKO_FOLDERS_FILE ) !== $hook_extra['plugin'] ) {
+		if ( empty( $hook_extra['plugin'] ) || plugin_basename( FILEWISE_FILE ) !== $hook_extra['plugin'] ) {
 			return $source;
 		}
 
@@ -191,10 +191,10 @@ class Updater {
 			return $source;
 		}
 		if ( ! $wp_filesystem->exists( trailingslashit( $source ) . self::SLUG . '.php' ) ) {
-			return new \WP_Error( 'tako_folders_bad_package', __( 'The update package does not contain Tako Folders.', 'tako-folders' ) );
+			return new \WP_Error( 'filewise_bad_package', __( 'The update package does not contain Filewise.', 'filewise' ) );
 		}
 		if ( ! $wp_filesystem->move( untrailingslashit( $source ), untrailingslashit( $wanted ), true ) ) {
-			return new \WP_Error( 'tako_folders_rename_failed', __( 'Could not prepare the Tako Folders update.', 'tako-folders' ) );
+			return new \WP_Error( 'filewise_rename_failed', __( 'Could not prepare the Filewise update.', 'filewise' ) );
 		}
 		return $wanted;
 	}
@@ -207,7 +207,7 @@ class Updater {
 	 * @return bool|null
 	 */
 	public function auto_update( $update, $item ) {
-		if ( isset( $item->plugin ) && plugin_basename( TAKO_FOLDERS_FILE ) === $item->plugin ) {
+		if ( isset( $item->plugin ) && plugin_basename( FILEWISE_FILE ) === $item->plugin ) {
 			$settings = Settings::get();
 			return (bool) $settings['auto_update'];
 		}
@@ -222,9 +222,9 @@ class Updater {
 	 * @return string[]
 	 */
 	public function row_link( $links, $plugin_file ) {
-		if ( plugin_basename( TAKO_FOLDERS_FILE ) === $plugin_file && current_user_can( 'update_plugins' ) ) {
-			$url     = wp_nonce_url( admin_url( 'admin-post.php?action=tako_folders_check_updates' ), 'tako_folders_check_updates' );
-			$links[] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Check for updates', 'tako-folders' ) . '</a>';
+		if ( plugin_basename( FILEWISE_FILE ) === $plugin_file && current_user_can( 'update_plugins' ) ) {
+			$url     = wp_nonce_url( admin_url( 'admin-post.php?action=filewise_check_updates' ), 'filewise_check_updates' );
+			$links[] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Check for updates', 'filewise' ) . '</a>';
 		}
 		return $links;
 	}
@@ -236,9 +236,9 @@ class Updater {
 	 */
 	public function check_now() {
 		if ( ! current_user_can( 'update_plugins' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to update plugins.', 'tako-folders' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to update plugins.', 'filewise' ), 403 );
 		}
-		check_admin_referer( 'tako_folders_check_updates' );
+		check_admin_referer( 'filewise_check_updates' );
 
 		$this->flush();
 		delete_site_transient( 'update_plugins' );
@@ -246,7 +246,7 @@ class Updater {
 
 		$release = $this->release();
 		$updates = get_site_transient( 'update_plugins' );
-		$file    = plugin_basename( TAKO_FOLDERS_FILE );
+		$file    = plugin_basename( FILEWISE_FILE );
 
 		if ( ! $release ) {
 			$result = 'error';
@@ -256,7 +256,7 @@ class Updater {
 			$result = 'latest';
 		}
 
-		wp_safe_redirect( add_query_arg( 'tako_folders_update_check', $result, admin_url( 'plugins.php' ) ) );
+		wp_safe_redirect( add_query_arg( 'filewise_update_check', $result, admin_url( 'plugins.php' ) ) );
 		exit;
 	}
 
@@ -267,7 +267,7 @@ class Updater {
 	 */
 	public function check_notice() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only.
-		$result = isset( $_GET['tako_folders_update_check'] ) ? sanitize_key( wp_unslash( $_GET['tako_folders_update_check'] ) ) : '';
+		$result = isset( $_GET['filewise_update_check'] ) ? sanitize_key( wp_unslash( $_GET['filewise_update_check'] ) ) : '';
 		if ( ! $result || ! current_user_can( 'update_plugins' ) ) {
 			return;
 		}
@@ -277,14 +277,14 @@ class Updater {
 		if ( 'available' === $result && $release ) {
 			$type = 'warning';
 			/* translators: %s: version number. */
-			$message = sprintf( __( 'Tako Folders %s is available. Update it below.', 'tako-folders' ), $release['version'] );
+			$message = sprintf( __( 'Filewise %s is available. Update it below.', 'filewise' ), $release['version'] );
 		} elseif ( 'latest' === $result ) {
 			$type = 'success';
 			/* translators: %s: version number. */
-			$message = sprintf( __( 'Tako Folders is up to date (version %s).', 'tako-folders' ), TAKO_FOLDERS_VERSION );
+			$message = sprintf( __( 'Filewise is up to date (version %s).', 'filewise' ), FILEWISE_VERSION );
 		} else {
 			$type    = 'error';
-			$message = __( 'Could not reach GitHub to check for Tako Folders updates. Please try again later.', 'tako-folders' );
+			$message = __( 'Could not reach GitHub to check for Filewise updates. Please try again later.', 'filewise' );
 		}
 
 		wp_admin_notice(
