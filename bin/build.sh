@@ -16,6 +16,10 @@ git -C "$ROOT" archive --format=tar --prefix=filewise/ HEAD | tar -x -C "$TMP"
 # WordPress.org build.
 rm -f "$TMP/filewise/includes/class-updater.php"
 sed -i '/^ \* Update URI:/d' "$TMP/filewise/filewise.php"
+# WordPress.org loads language packs itself.
+sed -i '/load_plugin_textdomain(/d' "$TMP/filewise/includes/class-plugin.php"
+# Drop GitHub-update notes from the readme.
+sed -i -e '/^= How do updates work? =$/,/^== /{/^== /!d}' -e '/filewise_update_repo/d' "$TMP/filewise/readme.txt"
 (cd "$TMP" && rm -f "$DIST/filewise-wporg.zip" && zip -qr "$DIST/filewise-wporg.zip" filewise)
 
 echo "Built: $DIST/filewise.zip and $DIST/filewise-wporg.zip"

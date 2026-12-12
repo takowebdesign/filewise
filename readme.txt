@@ -2,9 +2,9 @@
 Contributors: takowebdesign
 Tags: media library, folders, media folders, organize, drag and drop
 Requires at least: 6.4
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,30 @@ Folders are stored as a private WordPress taxonomy, so nothing is moved on disk 
 
 = Filewise Pro =
 
-Filewise Pro adds folders for posts, pages and custom post types, and ZIP download of selected files or whole folders.
+Filewise is complete and free for organizing your Media Library. The optional [Filewise Pro](https://plugins.takowebdesign.fi/) add-on adds folders for posts, pages and custom post types (including ACPT post types), and ZIP download of selected files or whole folders. Nothing in this plugin is locked or limited.
+
+= Privacy and the optional opt-in =
+
+After activation Filewise asks if you want to share some data to help improve the plugin. This is optional: click "Skip" and Filewise works exactly the same.
+
+If you click "Allow & Continue", the plugin connects to [Freemius](https://freemius.com/) (the service Tako WebDesign uses for plugin analytics and licensing) and sends your name, email address, site URL, WordPress, PHP and plugin versions, site language and the list of active plugins and themes. You can opt out later from the plugin's "Opt Out" link on the Plugins screen. See the [Freemius privacy policy](https://freemius.com/privacy/) and [terms](https://freemius.com/terms/).
+
+Nothing is sent before you choose. Your media files and folder names are never sent.
+
+== Installation ==
+
+1. Install Filewise from Plugins → Add New, or upload the `filewise` folder to `/wp-content/plugins/`.
+2. Activate it. Choose "Allow & Continue" or "Skip" on the welcome screen.
+3. Open Media → Library. The folder sidebar is on the left. Click "New folder" to start.
+
+Settings are under Settings → Filewise.
+
+== Screenshots ==
+
+1. The folder sidebar in the Media Library grid view.
+2. Drag files onto a folder to move them; nest folders by dragging.
+3. Folder filter in the media window of the block editor.
+4. Settings → Filewise.
 
 == Frequently Asked Questions ==
 
@@ -43,9 +66,22 @@ Its items move to "No folder" and its subfolders move up one level. Nothing is d
 
 By default your folders are kept, in case you reinstall. Tick "Delete all folders and settings when the plugin is deleted" under Settings → Filewise to remove them on uninstall.
 
+= Who can manage folders? =
+
+Editors and Administrators (the `edit_others_posts` capability). Developers can change this with the `filewise_capability` filter.
+
+= Does it work with page builders and the block editor? =
+
+Yes. Anything that uses the WordPress media window gets the folder filter.
+
 = How do updates work? =
 
 Updates come from GitHub releases and install automatically by default. Turn that off under Settings → Filewise. Define `FILEWISE_DISABLE_UPDATES` as `true` in wp-config.php to turn update checks off.
+
+== Upgrade Notice ==
+
+= 0.3.0 =
+Adds an optional, skippable data-sharing opt-in. Tested with WordPress 7.1.
 
 == Developer notes ==
 
@@ -73,6 +109,12 @@ REST API (namespace `filewise/v1`, requires authentication):
 * `POST /folders/{post_type}/assign` (folder, ids)
 
 == Changelog ==
+
+= 0.3.0 =
+* Optional, skippable opt-in to share usage data (via Freemius). Nothing is sent unless you allow it.
+* "Get Pro" link on the Plugins screen and a link to Filewise Pro on the settings page.
+* Uninstall clean-up now runs through the uninstall hook.
+* Tested with WordPress 7.1.
 
 = 0.2.1 =
 * New Filewise icon on the Updates screen and the settings page.
