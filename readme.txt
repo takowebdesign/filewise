@@ -4,7 +4,7 @@ Tags: folders, media library, media folders, organize, drag and drop
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,7 @@ Tako Folders adds a folder sidebar to the Media Library and to the Posts, Pages 
 * Works in Media Library grid and list mode.
 * Folder filter in the media modal (block editor, featured image, ACF/ACPT image fields and so on).
 * Files uploaded while a folder is selected go straight into that folder.
+* Download selected files or a whole folder (with subfolders) as a ZIP.
 * "Move to folder" bulk action for keyboard users and large selections.
 * Separate folder trees for media, posts, pages and each custom post type.
 * Choose which content types use folders under Settings → Tako Folders.
@@ -66,6 +67,9 @@ REST API (namespace `tako-folders/v1`, requires authentication):
 * `POST /folders/{post_type}/assign` (folder, ids)
 
 == Changelog ==
+
+= 0.1.3 =
+* Bulk download media as a ZIP: "Download as ZIP" bulk action (list view), "Download" button in grid bulk select, and "Download folder" in the folder sidebar (includes subfolders).
 
 = 0.1.2 =
 * "Check for updates" link on the Plugins screen.

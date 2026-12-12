@@ -165,6 +165,49 @@
 			this.listenTo( this.collection.props, 'change:' + PARAM, function ( model, value ) {
 				setUploadFolder( controller, value );
 			} );
+
+			this.addDownloadButton();
+		},
+
+		/**
+		 * Media Library grid: "Download" button while in bulk select mode.
+		 */
+		addDownloadButton: function () {
+			var dl = cfg.download || {};
+			var controller = this.controller;
+			if ( ! dl.enabled || ! wp.media.view.MediaFrame.Manage || ! ( controller instanceof wp.media.view.MediaFrame.Manage ) ) {
+				return;
+			}
+
+			var button = new wp.media.view.Button( {
+				text: __( 'Download', 'tako-folders' ),
+				className: 'tkf-download-selected',
+				disabled: true,
+				priority: -55,
+				controller: controller,
+				click: function () {
+					var ids = controller.state().get( 'selection' ).pluck( 'id' );
+					if ( ids.length && window.takoFoldersDownload ) {
+						window.takoFoldersDownload( { ids: ids } );
+					}
+				},
+			} ).render();
+
+			this.toolbar.set( 'tkfDownload', button );
+
+			var selection = controller.state().get( 'selection' );
+			var update = function () {
+				button.model.set( 'disabled', ! selection.length );
+			};
+			this.listenTo( selection, 'add remove reset', update );
+			// Core hides toolbar items when bulk select starts; show ours again after it.
+			// Outside bulk select the button is hidden by CSS (.media-frame:not(.mode-select)).
+			this.listenTo( controller, 'select:activate', function () {
+				_.defer( function () {
+					button.$el.show();
+					update();
+				} );
+			} );
 		},
 	} );
 

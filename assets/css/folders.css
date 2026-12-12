@@ -364,3 +364,16 @@
 		display: inline;
 	}
 }
+
+.tkf-hidden-form {
+	display: none;
+}
+
+.media-frame:not(.mode-select) .tkf-download-selected {
+	display: none !important;
+}
+
+.media-frame .media-toolbar .tkf-download-selected {
+	margin-top: 11px;
+	margin-inline-end: 10px;
+}

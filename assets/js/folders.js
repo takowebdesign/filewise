@@ -195,6 +195,37 @@
 		// List mode: the link navigates normally (server-side filtering).
 	}
 
+	/* ---------- ZIP download ---------- */
+
+	/**
+	 * Submit a hidden POST form so the browser downloads the ZIP.
+	 *
+	 * @param {Object} fields Extra fields (folder or ids).
+	 */
+	function downloadZip( fields ) {
+		var dl = cfg.download || {};
+		if ( ! dl.enabled ) {
+			return;
+		}
+		var form = el( 'form', { method: 'post', action: dl.url, className: 'tkf-hidden-form' } );
+		var add = function ( name, value ) {
+			form.appendChild( el( 'input', { type: 'hidden', name: name, value: String( value ) } ) );
+		};
+		add( 'action', dl.action );
+		add( '_wpnonce', dl.nonce );
+		Object.keys( fields ).forEach( function ( key ) {
+			[].concat( fields[ key ] ).forEach( function ( value ) {
+				add( Array.isArray( fields[ key ] ) ? key + '[]' : key, value );
+			} );
+		} );
+		document.body.appendChild( form );
+		form.submit();
+		form.remove();
+		announce( __( 'Preparing your download…', 'tako-folders' ) );
+	}
+
+	window.takoFoldersDownload = downloadZip;
+
 	/* ---------- API actions ---------- */
 
 	function request( options ) {
@@ -418,6 +449,11 @@
 							editing = { mode: 'rename', id: folder.id };
 							render();
 						} ),
+						cfg.download && cfg.download.enabled
+							? actionButton( 'download', sprintf( /* translators: %s: folder name. */ __( 'Download %s as ZIP', 'tako-folders' ), folder.name ), function () {
+								downloadZip( { folder: folder.id } );
+							} )
+							: null,
 						actionButton( 'trash', sprintf( /* translators: %s: folder name. */ __( 'Delete %s', 'tako-folders' ), folder.name ), function () {
 							deleteFolder( folder );
 						} ),

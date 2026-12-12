@@ -48,6 +48,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			( new Settings() )->hooks();
 			( new Admin() )->hooks();
+			( new Download() )->hooks();
 		}
 
 		// Update checks run in admin and during cron, so always hook them.

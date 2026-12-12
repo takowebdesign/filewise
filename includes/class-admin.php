@@ -80,6 +80,21 @@ class Admin {
 	}
 
 	/**
+	 * Download settings shared with the scripts.
+	 *
+	 * @return array
+	 */
+	private function download_config() {
+		$can = Download::can_download();
+		return array(
+			'enabled' => $can,
+			'url'     => $can ? admin_url( 'admin-post.php' ) : '',
+			'action'  => Download::ACTION,
+			'nonce'   => $can ? wp_create_nonce( Download::ACTION ) : '',
+		);
+	}
+
+	/**
 	 * Add a body class on folder-enabled screens.
 	 *
 	 * @param string $classes Space-separated classes.
@@ -131,6 +146,7 @@ class Admin {
 					'current'   => $this->requested_folder(),
 					'param'     => self::PARAM,
 					'data'      => Taxonomy::tree( $post_type ),
+					'download'  => 'attachment' === $post_type ? $this->download_config() : array( 'enabled' => false ),
 				)
 			) . ';',
 			'before'
@@ -157,8 +173,9 @@ class Admin {
 			'tako-folders-media',
 			'window.takoFoldersMedia = ' . wp_json_encode(
 				array(
-					'param' => self::PARAM,
-					'data'  => Taxonomy::tree( 'attachment' ),
+					'param'    => self::PARAM,
+					'data'     => Taxonomy::tree( 'attachment' ),
+					'download' => $this->download_config(),
 				)
 			) . ';',
 			'before'
@@ -267,6 +284,10 @@ class Admin {
 			$options[ 'tkf_move_' . $folder['id'] ] = esc_html( str_repeat( '— ', $folder['depth'] ) . $folder['name'] );
 		}
 
+		if ( 'attachment' === $this->screen_post_type && Download::can_download() ) {
+			$actions['tkf_download'] = esc_html__( 'Download as ZIP', 'tako-folders' );
+		}
+
 		$actions[ __( 'Move to folder', 'tako-folders' ) ] = $options;
 		return $actions;
 	}
@@ -280,6 +301,10 @@ class Admin {
 	 * @return string
 	 */
 	public function handle_bulk_action( $redirect_to, $action, $post_ids ) {
+		if ( 'tkf_download' === $action && 'attachment' === $this->screen_post_type ) {
+			( new Download() )->send_ids( array_map( 'absint', (array) $post_ids ) ); // Exits.
+		}
+
 		if ( 0 !== strpos( (string) $action, 'tkf_move_' ) || ! $this->screen_post_type ) {
 			return $redirect_to;
 		}
