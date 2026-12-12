@@ -3,8 +3,10 @@
  * Self-hosted updates from GitHub Releases.
  *
  * Uses the core "Update URI" header and the update_plugins_{$hostname} filter
- * (WordPress 5.8+). To publish an update: bump the version, create a GitHub
- * release tagged with the version (e.g. v0.2.0) and attach tako-folders.zip.
+ * (WordPress 5.8+). To publish an update: bump the version, push, and create
+ * a GitHub release tagged with the version (e.g. v0.2.0). Attaching a
+ * tako-folders.zip asset is optional: without one the release's source zip is
+ * used and its folder is renamed to tako-folders during the update.
  *
  * If the plugin is ever submitted to WordPress.org, delete this file and the
  * Update URI header: WordPress.org handles updates itself.
@@ -38,6 +40,8 @@ class Updater {
 		add_filter( 'update_plugins_github.com', array( $this, 'check' ), 10, 3 );
 		add_filter( 'plugins_api', array( $this, 'details' ), 20, 3 );
 		add_action( 'upgrader_process_complete', array( $this, 'flush' ), 10, 0 );
+		add_filter( 'upgrader_source_selection', array( $this, 'fix_folder_name' ), 10, 4 );
+		add_filter( 'auto_update_plugin', array( $this, 'auto_update' ), 10, 2 );
 	}
 
 	/**
@@ -82,6 +86,9 @@ class Updater {
 					if ( isset( $asset['name'], $asset['browser_download_url'] ) && self::SLUG . '.zip' === $asset['name'] ) {
 						$package = $asset['browser_download_url'];
 					}
+				}
+				if ( ! $package && ! empty( $body['zipball_url'] ) ) {
+					$package = (string) $body['zipball_url'];
 				}
 				$release = array(
 					'version' => ltrim( (string) $body['tag_name'], 'vV' ),
@@ -158,6 +165,50 @@ class Updater {
 				'changelog' => wpautop( esc_html( $release['notes'] ) ),
 			),
 		);
+	}
+
+	/**
+	 * GitHub source zips unpack to "owner-repo-hash/"; rename to the plugin folder.
+	 *
+	 * @param string       $source        Unpacked source path.
+	 * @param string       $remote_source Remote source path.
+	 * @param \WP_Upgrader $upgrader      Upgrader.
+	 * @param array        $hook_extra    Extra args.
+	 * @return string|\WP_Error
+	 */
+	public function fix_folder_name( $source, $remote_source, $upgrader, $hook_extra = array() ) {
+		global $wp_filesystem;
+
+		if ( empty( $hook_extra['plugin'] ) || plugin_basename( TAKO_FOLDERS_FILE ) !== $hook_extra['plugin'] ) {
+			return $source;
+		}
+
+		$wanted = trailingslashit( $remote_source ) . self::SLUG . '/';
+		if ( untrailingslashit( $source ) === untrailingslashit( $wanted ) || ! $wp_filesystem ) {
+			return $source;
+		}
+		if ( ! $wp_filesystem->exists( trailingslashit( $source ) . self::SLUG . '.php' ) ) {
+			return new \WP_Error( 'tako_folders_bad_package', __( 'The update package does not contain Tako Folders.', 'tako-folders' ) );
+		}
+		if ( ! $wp_filesystem->move( untrailingslashit( $source ), untrailingslashit( $wanted ), true ) ) {
+			return new \WP_Error( 'tako_folders_rename_failed', __( 'Could not prepare the Tako Folders update.', 'tako-folders' ) );
+		}
+		return $wanted;
+	}
+
+	/**
+	 * Install updates automatically when enabled in settings.
+	 *
+	 * @param bool|null $update Whether to update.
+	 * @param object    $item   Update offer.
+	 * @return bool|null
+	 */
+	public function auto_update( $update, $item ) {
+		if ( isset( $item->plugin ) && plugin_basename( TAKO_FOLDERS_FILE ) === $item->plugin ) {
+			$settings = Settings::get();
+			return (bool) $settings['auto_update'];
+		}
+		return $update;
 	}
 
 	/**

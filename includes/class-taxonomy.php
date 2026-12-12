@@ -50,11 +50,12 @@ class Taxonomy {
 	 * @return string
 	 */
 	public static function capability( $post_type ) {
+		// Editors and administrators by default: folders are shared by everyone.
 		if ( 'attachment' === $post_type ) {
-			$cap = 'upload_files';
+			$cap = 'edit_others_posts';
 		} else {
 			$object = get_post_type_object( $post_type );
-			$cap    = $object ? $object->cap->edit_posts : 'edit_posts';
+			$cap    = $object ? $object->cap->edit_others_posts : 'edit_others_posts';
 		}
 
 		/**

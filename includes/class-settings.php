@@ -28,6 +28,7 @@ class Settings {
 		return array(
 			'post_types'  => array( 'attachment', 'post', 'page' ),
 			'delete_data' => false,
+			'auto_update' => true,
 		);
 	}
 
@@ -132,6 +133,14 @@ class Settings {
 		);
 
 		add_settings_field(
+			'auto_update',
+			__( 'Updates', 'tako-folders' ),
+			array( $this, 'field_auto_update' ),
+			self::PAGE,
+			'tako_folders_main'
+		);
+
+		add_settings_field(
 			'delete_data',
 			__( 'Uninstall', 'tako-folders' ),
 			array( $this, 'field_delete_data' ),
@@ -154,6 +163,7 @@ class Settings {
 		return array(
 			'post_types'  => array_values( array_intersect( $types, $available ) ),
 			'delete_data' => ! empty( $input['delete_data'] ),
+			'auto_update' => ! empty( $input['auto_update'] ),
 		);
 	}
 
@@ -175,6 +185,22 @@ class Settings {
 			);
 		}
 		echo '</fieldset>';
+	}
+
+	/**
+	 * Render the auto-update checkbox.
+	 *
+	 * @return void
+	 */
+	public function field_auto_update() {
+		$settings = self::get();
+		printf(
+			'<label><input type="checkbox" name="%1$s[auto_update]" value="1" %2$s /> %3$s</label><p class="description">%4$s</p>',
+			esc_attr( self::OPTION ),
+			checked( $settings['auto_update'], true, false ),
+			esc_html__( 'Install new versions of Tako Folders automatically', 'tako-folders' ),
+			esc_html__( 'WordPress checks for updates twice a day and installs them in the background.', 'tako-folders' )
+		);
 	}
 
 	/**

@@ -4,7 +4,7 @@ Tags: folders, media library, media folders, organize, drag and drop
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ By default your folders are kept, in case you reinstall. Tick "Delete all folder
 
 = How do updates work? =
 
-Updates are delivered from GitHub releases through the standard WordPress update screen. Define `TAKO_FOLDERS_DISABLE_UPDATES` as `true` in wp-config.php to turn update checks off.
+Updates come from GitHub releases and install automatically by default. Turn that off under Settings → Tako Folders. Define `TAKO_FOLDERS_DISABLE_UPDATES` as `true` in wp-config.php to turn update checks off.
 
 == Developer notes ==
 
@@ -66,6 +66,11 @@ REST API (namespace `tako-folders/v1`, requires authentication):
 * `POST /folders/{post_type}/assign` (folder, ids)
 
 == Changelog ==
+
+= 0.1.1 =
+* Only Editors and Administrators can manage folders (filter: tako_folders_capability).
+* Updates install automatically (can be turned off under Settings → Tako Folders).
+* Updates work from a plain GitHub release; a zip asset is optional.
 
 = 0.1.0 =
 * First version.

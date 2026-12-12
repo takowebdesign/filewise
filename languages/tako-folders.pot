@@ -8,16 +8,16 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T11:17:03+00:00\n"
-"Project-Id-Version: Tako Folders 0.1.0\n"
+"POT-Creation-Date: 2026-12-12T11:30:50+00:00\n"
+"Project-Id-Version: Tako Folders 0.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tako-folders\n"
 "X-Domain: tako-folders\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: tako-folders.php:3
-#: includes/class-settings.php:100
 #: includes/class-settings.php:101
+#: includes/class-settings.php:102
 msgid "Tako Folders"
 msgstr ""
 
@@ -97,27 +97,39 @@ msgstr ""
 msgid "The folder could not be deleted."
 msgstr ""
 
-#: includes/class-settings.php:72
+#: includes/class-settings.php:73
 msgid "Media Library"
 msgstr ""
 
-#: includes/class-settings.php:128
+#: includes/class-settings.php:129
 msgid "Use folders for"
 msgstr ""
 
-#: includes/class-settings.php:136
+#: includes/class-settings.php:137
+msgid "Updates"
+msgstr ""
+
+#: includes/class-settings.php:145
 msgid "Uninstall"
 msgstr ""
 
-#: includes/class-settings.php:191
+#: includes/class-settings.php:201
+msgid "Install new versions of Tako Folders automatically"
+msgstr ""
+
+#: includes/class-settings.php:202
+msgid "WordPress checks for updates twice a day and installs them in the background."
+msgstr ""
+
+#: includes/class-settings.php:217
 msgid "Delete all folders and settings when the plugin is deleted"
 msgstr ""
 
-#: includes/class-settings.php:192
+#: includes/class-settings.php:218
 msgid "Your files, posts and pages are never deleted. Only the folder structure is removed."
 msgstr ""
 
-#: includes/class-taxonomy.php:86
+#: includes/class-taxonomy.php:87
 #: assets/js/folders.js:766
 #: assets/js/folders.js:779
 #: assets/js/folders.js:781
@@ -125,8 +137,16 @@ msgstr ""
 msgid "Folders"
 msgstr ""
 
-#: includes/class-taxonomy.php:87
+#: includes/class-taxonomy.php:88
 msgid "Folder"
+msgstr ""
+
+#: includes/class-updater.php:191
+msgid "The update package does not contain Tako Folders."
+msgstr ""
+
+#: includes/class-updater.php:194
+msgid "Could not prepare the Tako Folders update."
 msgstr ""
 
 #: assets/js/folders.js:89
