@@ -3,3 +3,4 @@
 /.gitattributes export-ignore
 /bin export-ignore
 /dist export-ignore
+/.wordpress-org export-ignore

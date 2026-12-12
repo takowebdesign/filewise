@@ -135,6 +135,7 @@ class Updater {
 			'url'          => $release['url'],
 			'package'      => $release['package'],
 			'requires_php' => $plugin_data['RequiresPHP'] ?? '',
+			'icons'        => Plugin::icons(),
 		);
 	}
 

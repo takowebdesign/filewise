@@ -231,7 +231,10 @@ class Settings {
 		}
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+			<h1 style="display:flex;align-items:center;gap:10px;">
+				<img src="<?php echo esc_url( Plugin::brand_icon() ); ?>" alt="" width="32" height="32" style="flex:none;" />
+				<?php echo esc_html( get_admin_page_title() ); ?>
+			</h1>
 			<form action="options.php" method="post">
 				<?php
 				settings_fields( 'filewise' );

@@ -4,7 +4,7 @@ Tags: media library, folders, media folders, organize, drag and drop
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,9 @@ REST API (namespace `filewise/v1`, requires authentication):
 * `POST /folders/{post_type}/assign` (folder, ids)
 
 == Changelog ==
+
+= 0.2.1 =
+* New Filewise icon on the Updates screen and the settings page.
 
 = 0.2.0 =
 * Renamed from Tako Folders to Filewise. Existing folders and settings are taken over automatically.

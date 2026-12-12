@@ -92,4 +92,38 @@ final class Plugin {
 			add_option( Settings::OPTION, Settings::defaults() );
 		}
 	}
+
+	/**
+	 * Plugin icons for the WordPress Updates screens.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function icons() {
+		$icons = array(
+			'1x'      => FILEWISE_URL . 'assets/images/icon-128.png',
+			'2x'      => FILEWISE_URL . 'assets/images/icon-256.png',
+			'default' => FILEWISE_URL . 'assets/images/icon-256.png',
+		);
+
+		/**
+		 * Filters the icons shown for Filewise on the Updates screens.
+		 *
+		 * @param array<string,string> $icons Icon URLs keyed by 1x, 2x and default.
+		 */
+		return (array) apply_filters( 'filewise_icons', $icons );
+	}
+
+	/**
+	 * Small icon shown in Filewise admin screens. Filewise Pro swaps in its own.
+	 *
+	 * @return string Icon URL.
+	 */
+	public static function brand_icon() {
+		/**
+		 * Filters the icon shown in Filewise admin screens.
+		 *
+		 * @param string $url Icon URL.
+		 */
+		return (string) apply_filters( 'filewise_brand_icon', FILEWISE_URL . 'assets/images/icon-mark.png' );
+	}
 }
