@@ -117,7 +117,7 @@ class Admin {
 
 		wp_enqueue_style( 'filewise', FILEWISE_URL . 'assets/css/folders.css', array(), FILEWISE_VERSION );
 		wp_enqueue_script( 'filewise', FILEWISE_URL . 'assets/js/folders.js', $deps, FILEWISE_VERSION, true );
-		wp_set_script_translations( 'filewise', 'filewise', FILEWISE_DIR . 'languages' );
+		wp_set_script_translations( 'filewise', 'tako-filewise', FILEWISE_DIR . 'languages' );
 
 		$object = get_post_type_object( $post_type );
 
@@ -126,7 +126,7 @@ class Admin {
 			'window.filewiseConfig = ' . wp_json_encode(
 				array(
 					'postType'  => $post_type,
-					'typeLabel' => 'attachment' === $post_type ? __( 'All media', 'filewise' ) : $object->labels->all_items,
+					'typeLabel' => 'attachment' === $post_type ? __( 'All media', 'tako-filewise' ) : $object->labels->all_items,
 					'mode'      => $mode,
 					'current'   => $this->requested_folder(),
 					'param'     => self::PARAM,
@@ -152,7 +152,7 @@ class Admin {
 
 		wp_enqueue_style( 'filewise', FILEWISE_URL . 'assets/css/folders.css', array(), FILEWISE_VERSION );
 		wp_enqueue_script( 'filewise-media', FILEWISE_URL . 'assets/js/media.js', array( 'media-views', 'wp-api-fetch', 'wp-i18n' ), FILEWISE_VERSION, true );
-		wp_set_script_translations( 'filewise-media', 'filewise', FILEWISE_DIR . 'languages' );
+		wp_set_script_translations( 'filewise-media', 'tako-filewise', FILEWISE_DIR . 'languages' );
 		wp_add_inline_script(
 			'filewise-media',
 			'window.filewiseMedia = ' . wp_json_encode(
@@ -261,13 +261,13 @@ class Admin {
 	 */
 	public function bulk_actions( $actions ) {
 		$tree    = Taxonomy::tree( $this->screen_post_type );
-		$options = array( 'filewise_move_0' => esc_html__( 'Remove from folder', 'filewise' ) );
+		$options = array( 'filewise_move_0' => esc_html__( 'Remove from folder', 'tako-filewise' ) );
 
 		foreach ( $this->flatten( $tree['folders'] ) as $folder ) {
 			$options[ 'filewise_move_' . $folder['id'] ] = esc_html( str_repeat( '— ', $folder['depth'] ) . $folder['name'] );
 		}
 
-		$actions[ __( 'Move to folder', 'filewise' ) ] = $options;
+		$actions[ __( 'Move to folder', 'tako-filewise' ) ] = $options;
 		return $actions;
 	}
 
@@ -318,7 +318,7 @@ class Admin {
 			esc_html(
 				sprintf(
 					/* translators: %d: number of moved items. */
-					_n( '%d item moved.', '%d items moved.', $moved, 'filewise' ),
+					_n( '%d item moved.', '%d items moved.', $moved, 'tako-filewise' ),
 					$moved
 				)
 			),

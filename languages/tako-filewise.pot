@@ -8,22 +8,20 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T13:44:26+00:00\n"
-"Project-Id-Version: Filewise 0.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/filewise\n"
-"X-Domain: filewise\n"
+"POT-Creation-Date: 2026-12-30T21:32:42+00:00\n"
+"Project-Id-Version: Tako Filewise – Media Library Folders 0.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tako-filewise\n"
+"X-Domain: tako-filewise\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: filewise.php:3
-#: includes/class-settings.php:95
-#: includes/class-settings.php:96
-msgid "Filewise"
+msgid "Tako Filewise – Media Library Folders"
 msgstr ""
 
 #. Plugin URI of the plugin
 #: filewise.php:4
-msgid "https://github.com/takowebdesign/filewise"
+msgid "https://plugins.takowebdesign.fi/"
 msgstr ""
 
 #. Description of the plugin
@@ -38,7 +36,7 @@ msgstr ""
 
 #. Author URI of the plugin
 #: filewise.php:10
-msgid "https://github.com/takowebdesign"
+msgid "https://takowebdesign.fi/"
 msgstr ""
 
 #: includes/class-admin.php:129
@@ -77,6 +75,10 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
+#: includes/class-plugin.php:83
+msgid "Get Pro"
+msgstr ""
+
 #: includes/class-rest-controller.php:158
 msgid "Folders are not enabled for this content type."
 msgstr ""
@@ -113,6 +115,11 @@ msgstr ""
 msgid "Media Library"
 msgstr ""
 
+#: includes/class-settings.php:95
+#: includes/class-settings.php:96
+msgid "Tako Filewise"
+msgstr ""
+
 #: includes/class-settings.php:123
 msgid "Use folders for"
 msgstr ""
@@ -125,23 +132,27 @@ msgstr ""
 msgid "Uninstall"
 msgstr ""
 
-#: includes/class-settings.php:187
+#: includes/class-settings.php:189
 msgid "Folders for posts, pages and custom post types are available in Filewise Pro."
 msgstr ""
 
-#: includes/class-settings.php:202
-msgid "Install new versions of Filewise automatically"
+#: includes/class-settings.php:191
+msgid "Learn about Filewise Pro"
 msgstr ""
 
-#: includes/class-settings.php:203
+#: includes/class-settings.php:207
+msgid "Install new versions of Tako Filewise automatically"
+msgstr ""
+
+#: includes/class-settings.php:208
 msgid "WordPress checks for updates twice a day and installs them in the background."
 msgstr ""
 
-#: includes/class-settings.php:218
+#: includes/class-settings.php:223
 msgid "Delete all folders and settings when the plugin is deleted"
 msgstr ""
 
-#: includes/class-settings.php:219
+#: includes/class-settings.php:224
 msgid "Your files, posts and pages are never deleted. Only the folder structure is removed."
 msgstr ""
 
@@ -157,36 +168,36 @@ msgstr ""
 msgid "Folder"
 msgstr ""
 
-#: includes/class-updater.php:194
-msgid "The update package does not contain Filewise."
+#: includes/class-updater.php:195
+msgid "The update package does not contain Tako Filewise."
 msgstr ""
 
-#: includes/class-updater.php:197
-msgid "Could not prepare the Filewise update."
+#: includes/class-updater.php:198
+msgid "Could not prepare the Tako Filewise update."
 msgstr ""
 
-#: includes/class-updater.php:227
+#: includes/class-updater.php:228
 msgid "Check for updates"
 msgstr ""
 
-#: includes/class-updater.php:239
+#: includes/class-updater.php:240
 msgid "Sorry, you are not allowed to update plugins."
 msgstr ""
 
 #. translators: %s: version number.
-#: includes/class-updater.php:280
+#: includes/class-updater.php:281
 #, php-format
-msgid "Filewise %s is available. Update it below."
+msgid "Tako Filewise %s is available. Update it below."
 msgstr ""
 
 #. translators: %s: version number.
-#: includes/class-updater.php:284
+#: includes/class-updater.php:285
 #, php-format
-msgid "Filewise is up to date (version %s)."
+msgid "Tako Filewise is up to date (version %s)."
 msgstr ""
 
-#: includes/class-updater.php:287
-msgid "Could not reach GitHub to check for Filewise updates. Please try again later."
+#: includes/class-updater.php:288
+msgid "Could not reach GitHub to check for Tako Filewise updates. Please try again later."
 msgstr ""
 
 #: assets/js/folders.js:89

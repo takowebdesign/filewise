@@ -84,8 +84,8 @@ class Taxonomy {
 				$post_type,
 				array(
 					'labels'                => array(
-						'name'          => __( 'Folders', 'filewise' ),
-						'singular_name' => __( 'Folder', 'filewise' ),
+						'name'          => __( 'Folders', 'tako-filewise' ),
+						'singular_name' => __( 'Folder', 'tako-filewise' ),
 					),
 					'public'                => false,
 					'publicly_queryable'    => false,

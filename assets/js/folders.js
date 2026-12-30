@@ -86,7 +86,7 @@
 	}
 
 	function errorMessage( error ) {
-		return ( error && error.message ) || __( 'Something went wrong. Please try again.', 'filewise' );
+		return ( error && error.message ) || __( 'Something went wrong. Please try again.', 'tako-filewise' );
 	}
 
 	function setData( next ) {
@@ -114,7 +114,7 @@
 
 	function folderName( id ) {
 		if ( -1 === id || 0 === id ) {
-			return __( 'No folder', 'filewise' );
+			return __( 'No folder', 'tako-filewise' );
 		}
 		var folder = findFolder( id );
 		return folder ? folder.name : '';
@@ -214,7 +214,7 @@
 			}
 			setData( res.tree );
 			/* translators: %s: folder name. */
-			announce( sprintf( __( 'Folder “%s” created.', 'filewise' ), name ) );
+			announce( sprintf( __( 'Folder “%s” created.', 'tako-filewise' ), name ) );
 		} );
 	}
 
@@ -227,7 +227,7 @@
 	function deleteFolder( folder ) {
 		var message = sprintf(
 			/* translators: %s: folder name. */
-			__( 'Delete the folder “%s”?\n\nNothing inside it is deleted: its items move to “No folder” and its subfolders move up one level.', 'filewise' ),
+			__( 'Delete the folder “%s”?\n\nNothing inside it is deleted: its items move to “No folder” and its subfolders move up one level.', 'tako-filewise' ),
 			folder.name
 		);
 		// eslint-disable-next-line no-alert
@@ -238,7 +238,7 @@
 			.then( function ( res ) {
 				setData( res.tree );
 				/* translators: %s: folder name. */
-				announce( sprintf( __( 'Folder “%s” deleted.', 'filewise' ), folder.name ) );
+				announce( sprintf( __( 'Folder “%s” deleted.', 'tako-filewise' ), folder.name ) );
 				if ( current === folder.id ) {
 					if ( IS_GRID ) {
 						openFolder( 0 );
@@ -261,7 +261,7 @@
 				announce(
 					sprintf(
 						/* translators: 1: number of items, 2: folder name. */
-						_n( '%1$d item moved to “%2$s”.', '%1$d items moved to “%2$s”.', res.moved, 'filewise' ),
+						_n( '%1$d item moved to “%2$s”.', '%1$d items moved to “%2$s”.', res.moved, 'tako-filewise' ),
 						res.moved,
 						folderName( folder )
 					)
@@ -300,7 +300,7 @@
 			type: 'text',
 			className: 'fw-edit-input',
 			value: initial,
-			'aria-label': __( 'Folder name', 'filewise' ),
+			'aria-label': __( 'Folder name', 'tako-filewise' ),
 			maxlength: '200',
 		} );
 		var done = false;
@@ -358,9 +358,9 @@
 		var isEditing = editing && 'rename' === editing.mode && editing.id === folder.id;
 		var row;
 		/* translators: %s: folder name. */
-		var expandLabel = __( 'Expand %s', 'filewise' );
+		var expandLabel = __( 'Expand %s', 'tako-filewise' );
 		/* translators: %s: folder name. */
-		var collapseLabel = __( 'Collapse %s', 'filewise' );
+		var collapseLabel = __( 'Collapse %s', 'tako-filewise' );
 
 		if ( isEditing ) {
 			row = renderEditor( folder.name, function ( name ) {
@@ -407,19 +407,19 @@
 						]
 					),
 					el( 'span', { className: 'fw-actions' }, [
-						actionButton( 'plus-alt2', sprintf( /* translators: %s: folder name. */ __( 'New subfolder in %s', 'filewise' ), folder.name ), function () {
+						actionButton( 'plus-alt2', sprintf( /* translators: %s: folder name. */ __( 'New subfolder in %s', 'tako-filewise' ), folder.name ), function () {
 							editing = { mode: 'create', parent: folder.id };
 							collapsed = collapsed.filter( function ( id ) {
 								return id !== folder.id;
 							} );
 							render();
 						} ),
-						actionButton( 'edit', sprintf( /* translators: %s: folder name. */ __( 'Rename %s', 'filewise' ), folder.name ), function () {
+						actionButton( 'edit', sprintf( /* translators: %s: folder name. */ __( 'Rename %s', 'tako-filewise' ), folder.name ), function () {
 							editing = { mode: 'rename', id: folder.id };
 							render();
 						} ),
 					].concat( extraActions( folder ) ).concat( [
-						actionButton( 'trash', sprintf( /* translators: %s: folder name. */ __( 'Delete %s', 'filewise' ), folder.name ), function () {
+						actionButton( 'trash', sprintf( /* translators: %s: folder name. */ __( 'Delete %s', 'tako-filewise' ), folder.name ), function () {
 							deleteFolder( folder );
 						} ),
 					] ) ),
@@ -515,7 +515,7 @@
 	function render() {
 		specialEl.replaceChildren(
 			specialRow( 0, cfg.typeLabel, data.total, 'portfolio' ),
-			specialRow( -1, __( 'No folder', 'filewise' ), data.uncategorized, 'marker' )
+			specialRow( -1, __( 'No folder', 'tako-filewise' ), data.uncategorized, 'marker' )
 		);
 
 		var visible = visibleBySearch();
@@ -533,7 +533,7 @@
 			nodes.push(
 				el( 'li', {
 					className: 'fw-empty',
-					text: searchTerm ? __( 'No folders found.', 'filewise' ) : __( 'No folders yet. Create one to get started.', 'filewise' ),
+					text: searchTerm ? __( 'No folders found.', 'tako-filewise' ) : __( 'No folders yet. Create one to get started.', 'tako-filewise' ),
 				} )
 			);
 		}
@@ -576,7 +576,7 @@
 		var badge = el( 'div', {
 			className: 'fw-drag-badge',
 			/* translators: %d: number of items. */
-			text: sprintf( _n( 'Move %d item', 'Move %d items', count, 'filewise' ), count ),
+			text: sprintf( _n( 'Move %d item', 'Move %d items', count, 'tako-filewise' ), count ),
 		} );
 		document.body.appendChild( badge );
 		window.setTimeout( function () {
@@ -781,22 +781,22 @@
 	function build() {
 		liveEl = el( 'div', { className: 'fw-notice', role: 'status', 'aria-live': 'polite' } );
 		specialEl = el( 'ul', { className: 'fw-special' } );
-		treeEl = el( 'ul', { className: 'fw-tree', role: 'tree', 'aria-label': __( 'Folders', 'filewise' ) } );
+		treeEl = el( 'ul', { className: 'fw-tree', role: 'tree', 'aria-label': __( 'Folders', 'tako-filewise' ) } );
 
 		var searchInput = el( 'input', {
 			type: 'search',
 			className: 'fw-search',
-			placeholder: __( 'Search folders…', 'filewise' ),
-			'aria-label': __( 'Search folders', 'filewise' ),
+			placeholder: __( 'Search folders…', 'tako-filewise' ),
+			'aria-label': __( 'Search folders', 'tako-filewise' ),
 		} );
 		searchInput.addEventListener( 'input', function () {
 			searchTerm = searchInput.value.trim();
 			render();
 		} );
 
-		root = el( 'aside', { id: 'fw-sidebar', className: 'fw-sidebar', 'aria-label': __( 'Folders', 'filewise' ) }, [
+		root = el( 'aside', { id: 'fw-sidebar', className: 'fw-sidebar', 'aria-label': __( 'Folders', 'tako-filewise' ) }, [
 			el( 'div', { className: 'fw-header' }, [
-				el( 'h2', { className: 'fw-title', text: __( 'Folders', 'filewise' ) } ),
+				el( 'h2', { className: 'fw-title', text: __( 'Folders', 'tako-filewise' ) } ),
 				el(
 					'button',
 					{
@@ -809,15 +809,15 @@
 							render();
 						},
 					},
-					[ icon( 'plus-alt2' ), __( 'New folder', 'filewise' ) ]
+					[ icon( 'plus-alt2' ), __( 'New folder', 'tako-filewise' ) ]
 				),
 				el(
 					'button',
 					{
 						type: 'button',
 						className: 'fw-hide',
-						'aria-label': __( 'Hide folders', 'filewise' ),
-						title: __( 'Hide folders', 'filewise' ),
+						'aria-label': __( 'Hide folders', 'tako-filewise' ),
+						title: __( 'Hide folders', 'tako-filewise' ),
 						onClick: function () {
 							setHidden( true );
 						},
@@ -830,7 +830,7 @@
 			treeEl,
 			el( 'p', {
 				className: 'fw-hint',
-				text: __( 'Drag items onto a folder to move them. Drag folders to nest them.', 'filewise' ),
+				text: __( 'Drag items onto a folder to move them. Drag folders to nest them.', 'tako-filewise' ),
 			} ),
 			liveEl,
 		] );
@@ -844,7 +844,7 @@
 					setHidden( false );
 				},
 			},
-			[ icon( 'category' ), __( 'Folders', 'filewise' ) ]
+			[ icon( 'category' ), __( 'Folders', 'tako-filewise' ) ]
 		);
 
 		var container = document.getElementById( 'wpbody-content' );

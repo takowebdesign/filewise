@@ -66,7 +66,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'filewise', false, dirname( plugin_basename( FILEWISE_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'tako-filewise', false, dirname( plugin_basename( FILEWISE_FILE ) ) . '/languages' );
 	}
 
 	/**
@@ -77,10 +77,10 @@ final class Plugin {
 	 */
 	public function action_links( $links ) {
 		$url = admin_url( 'options-general.php?page=' . Settings::PAGE );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'filewise' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'tako-filewise' ) . '</a>' );
 
 		if ( ! class_exists( '\\FilewisePro\\Plugin' ) ) {
-			$links[] = '<a href="' . esc_url( self::pro_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get Pro', 'filewise' ) . '</a>';
+			$links[] = '<a href="' . esc_url( self::pro_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get Pro', 'tako-filewise' ) . '</a>';
 		}
 
 		return $links;
