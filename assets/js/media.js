@@ -99,11 +99,11 @@
 
 			prop = {};
 			prop[ PARAM ] = null;
-			filters.all = { text: _.escape( __( 'All folders', 'filewise' ) ), props: prop, priority: 10 };
+			filters.all = { text: _.escape( __( 'All folders', 'tako-filewise' ) ), props: prop, priority: 10 };
 
 			prop = {};
 			prop[ PARAM ] = -1;
-			filters.none = { text: _.escape( __( 'No folder', 'filewise' ) ), props: prop, priority: 20 };
+			filters.none = { text: _.escape( __( 'No folder', 'tako-filewise' ) ), props: prop, priority: 20 };
 
 			flatten( store.data.folders || [], 0, 0 ).forEach( function ( folder, index ) {
 				var p = {};
@@ -147,7 +147,7 @@
 			this.toolbar.set(
 				'fwFolderLabel',
 				new wp.media.view.Label( {
-					value: __( 'Filter by folder', 'filewise' ),
+					value: __( 'Filter by folder', 'tako-filewise' ),
 					attributes: { for: 'fw-media-folder-filter' },
 					priority: -71,
 				} ).render()

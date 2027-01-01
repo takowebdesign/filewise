@@ -1,10 +1,10 @@
-=== Filewise ===
+=== Tako Filewise – Media Library Folders ===
 Contributors: takowebdesign
 Tags: media library, folders, media folders, organize, drag and drop
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Organize your Media Library into folders with a drag-and-drop folder sidebar.
 
 == Description ==
 
-Filewise adds a folder sidebar to your Media Library so you can find files fast.
+Tako Filewise adds a folder sidebar to your Media Library so you can find files fast.
 
 * Unlimited folders and subfolders.
 * Drag files onto a folder to move them. Select several first to move them together.
@@ -27,11 +27,11 @@ Folders are stored as a private WordPress taxonomy, so nothing is moved on disk 
 
 = Filewise Pro =
 
-Filewise is complete and free for organizing your Media Library. The optional [Filewise Pro](https://plugins.takowebdesign.fi/) add-on adds folders for posts, pages and custom post types (including ACPT post types), and ZIP download of selected files or whole folders. Nothing in this plugin is locked or limited.
+Tako Filewise is complete and free for organizing your Media Library. The optional [Filewise Pro](https://plugins.takowebdesign.fi/) add-on adds folders for posts, pages and custom post types (including ACPT post types), and ZIP download of selected files or whole folders. Nothing in this plugin is locked or limited.
 
 = Privacy and the optional opt-in =
 
-After activation Filewise asks if you want to share some data to help improve the plugin. This is optional: click "Skip" and Filewise works exactly the same.
+After activation Tako Filewise asks if you want to share some data to help improve the plugin. This is optional: click "Skip" and Tako Filewise works exactly the same.
 
 If you click "Allow & Continue", the plugin connects to [Freemius](https://freemius.com/) (the service Tako WebDesign uses for plugin analytics and licensing) and sends your name, email address, site URL, WordPress, PHP and plugin versions, site language and the list of active plugins and themes. You can opt out later from the plugin's "Opt Out" link on the Plugins screen. See the [Freemius privacy policy](https://freemius.com/privacy/) and [terms](https://freemius.com/terms/).
 
@@ -39,18 +39,18 @@ Nothing is sent before you choose. Your media files and folder names are never s
 
 == Installation ==
 
-1. Install Filewise from Plugins → Add New, or upload the `filewise` folder to `/wp-content/plugins/`.
+1. Install Tako Filewise from Plugins → Add New, or upload the `tako-filewise` folder to `/wp-content/plugins/`.
 2. Activate it. Choose "Allow & Continue" or "Skip" on the welcome screen.
 3. Open Media → Library. The folder sidebar is on the left. Click "New folder" to start.
 
-Settings are under Settings → Filewise.
+Settings are under Settings → Tako Filewise.
 
 == Screenshots ==
 
 1. The folder sidebar in the Media Library grid view, with nested folders.
 2. List view inside a folder. Select files and drag them onto another folder.
 3. Folder filter in the media window of the block editor.
-4. Settings → Filewise.
+4. Settings → Tako Filewise.
 
 == Frequently Asked Questions ==
 
@@ -64,7 +64,7 @@ Its items move to "No folder" and its subfolders move up one level. Nothing is d
 
 = What happens when I uninstall the plugin? =
 
-By default your folders are kept, in case you reinstall. Tick "Delete all folders and settings when the plugin is deleted" under Settings → Filewise to remove them on uninstall.
+By default your folders are kept, in case you reinstall. Tick "Delete all folders and settings when the plugin is deleted" under Settings → Tako Filewise to remove them on uninstall.
 
 = Who can manage folders? =
 
@@ -76,7 +76,7 @@ Yes. Anything that uses the WordPress media window gets the folder filter.
 
 = How do updates work? =
 
-Updates come from GitHub releases and install automatically by default. Turn that off under Settings → Filewise. Define `FILEWISE_DISABLE_UPDATES` as `true` in wp-config.php to turn update checks off.
+Updates come from GitHub releases and install automatically by default. Turn that off under Settings → Tako Filewise. Define `FILEWISE_DISABLE_UPDATES` as `true` in wp-config.php to turn update checks off.
 
 == Upgrade Notice ==
 
@@ -109,6 +109,10 @@ REST API (namespace `filewise/v1`, requires authentication):
 * `POST /folders/{post_type}/assign` (folder, ids)
 
 == Changelog ==
+
+= 0.3.1 =
+* The plugin is now called Tako Filewise. Folders, settings and hooks are unchanged.
+* Safe to install next to an older Filewise copy: only one of them runs.
 
 = 0.3.0 =
 * Optional, skippable opt-in to share usage data (via Freemius). Nothing is sent unless you allow it.

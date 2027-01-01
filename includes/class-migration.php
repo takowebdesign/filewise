@@ -118,11 +118,11 @@ class Migration {
 
 		$message = sprintf(
 			/* translators: %d: number of folders. */
-			_n( 'Filewise took over %d folder from Tako Folders.', 'Filewise took over %d folders from Tako Folders.', (int) $data['folders'], 'filewise' ),
+			_n( 'Filewise took over %d folder from Tako Folders.', 'Filewise took over %d folders from Tako Folders.', (int) $data['folders'], 'tako-filewise' ),
 			(int) $data['folders']
 		);
 		if ( ! empty( $data['deactivated'] ) ) {
-			$message .= ' ' . __( 'Tako Folders has been deactivated and can now be deleted.', 'filewise' );
+			$message .= ' ' . __( 'Tako Folders has been deactivated and can now be deleted.', 'tako-filewise' );
 		}
 
 		wp_admin_notice(

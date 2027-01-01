@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build release zips into dist/:
 #   filewise.zip        self-hosted build (GitHub updater included)
-#   filewise-wporg.zip  WordPress.org build (no updater, no Update URI header)
+#   tako-filewise.zip   WordPress.org build (slug tako-filewise, no updater, no Update URI header)
+# The self-hosted build keeps the "filewise" folder so existing installs keep updating.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIST="$ROOT/dist"
@@ -20,6 +21,9 @@ sed -i '/^ \* Update URI:/d' "$TMP/filewise/filewise.php"
 sed -i '/load_plugin_textdomain(/d' "$TMP/filewise/includes/class-plugin.php"
 # Drop GitHub-update notes from the readme.
 sed -i -e '/^= How do updates work? =$/,/^== /{/^== /!d}' -e '/filewise_update_repo/d' "$TMP/filewise/readme.txt"
-(cd "$TMP" && rm -f "$DIST/filewise-wporg.zip" && zip -qr "$DIST/filewise-wporg.zip" filewise)
+# The folder and main file must match the WordPress.org slug.
+mv "$TMP/filewise" "$TMP/tako-filewise"
+mv "$TMP/tako-filewise/filewise.php" "$TMP/tako-filewise/tako-filewise.php"
+(cd "$TMP" && rm -f "$DIST/tako-filewise.zip" && zip -qr "$DIST/tako-filewise.zip" tako-filewise)
 
-echo "Built: $DIST/filewise.zip and $DIST/filewise-wporg.zip"
+echo "Built: $DIST/filewise.zip and $DIST/tako-filewise.zip"

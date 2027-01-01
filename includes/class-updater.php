@@ -192,10 +192,10 @@ class Updater {
 			return $source;
 		}
 		if ( ! $wp_filesystem->exists( trailingslashit( $source ) . self::SLUG . '.php' ) ) {
-			return new \WP_Error( 'filewise_bad_package', __( 'The update package does not contain Filewise.', 'filewise' ) );
+			return new \WP_Error( 'filewise_bad_package', __( 'The update package does not contain Tako Filewise.', 'tako-filewise' ) );
 		}
 		if ( ! $wp_filesystem->move( untrailingslashit( $source ), untrailingslashit( $wanted ), true ) ) {
-			return new \WP_Error( 'filewise_rename_failed', __( 'Could not prepare the Filewise update.', 'filewise' ) );
+			return new \WP_Error( 'filewise_rename_failed', __( 'Could not prepare the Tako Filewise update.', 'tako-filewise' ) );
 		}
 		return $wanted;
 	}
@@ -225,7 +225,7 @@ class Updater {
 	public function row_link( $links, $plugin_file ) {
 		if ( plugin_basename( FILEWISE_FILE ) === $plugin_file && current_user_can( 'update_plugins' ) ) {
 			$url     = wp_nonce_url( admin_url( 'admin-post.php?action=filewise_check_updates' ), 'filewise_check_updates' );
-			$links[] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Check for updates', 'filewise' ) . '</a>';
+			$links[] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Check for updates', 'tako-filewise' ) . '</a>';
 		}
 		return $links;
 	}
@@ -237,7 +237,7 @@ class Updater {
 	 */
 	public function check_now() {
 		if ( ! current_user_can( 'update_plugins' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to update plugins.', 'filewise' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to update plugins.', 'tako-filewise' ), 403 );
 		}
 		check_admin_referer( 'filewise_check_updates' );
 
@@ -278,14 +278,14 @@ class Updater {
 		if ( 'available' === $result && $release ) {
 			$type = 'warning';
 			/* translators: %s: version number. */
-			$message = sprintf( __( 'Filewise %s is available. Update it below.', 'filewise' ), $release['version'] );
+			$message = sprintf( __( 'Tako Filewise %s is available. Update it below.', 'tako-filewise' ), $release['version'] );
 		} elseif ( 'latest' === $result ) {
 			$type = 'success';
 			/* translators: %s: version number. */
-			$message = sprintf( __( 'Filewise is up to date (version %s).', 'filewise' ), FILEWISE_VERSION );
+			$message = sprintf( __( 'Tako Filewise is up to date (version %s).', 'tako-filewise' ), FILEWISE_VERSION );
 		} else {
 			$type    = 'error';
-			$message = __( 'Could not reach GitHub to check for Filewise updates. Please try again later.', 'filewise' );
+			$message = __( 'Could not reach GitHub to check for Tako Filewise updates. Please try again later.', 'tako-filewise' );
 		}
 
 		wp_admin_notice(
